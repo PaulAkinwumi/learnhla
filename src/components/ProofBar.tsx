@@ -1,16 +1,16 @@
 const partners = [
-  '/partners/cambridge uni.jpeg',
-  '/partners/deliveryasso.png',
-  '/partners/Duke-University-Logo.png',
-  '/partners/EPIC-ADRAP-PART.jpg',
-  '/partners/habiba consulting.jpeg',
-  '/partners/hfn.png',
-  '/partners/IHI.webp',
-  '/partners/lagosbs.jpeg',
-  '/partners/mDoclogo.jpeg',
-  '/partners/Nimsa.jpeg',
-  '/partners/PSHAN-Logo.png',
-  '/partners/USAID-Identity-2048x613.png',
+  `${import.meta.env.BASE_URL}partners/cambridge uni.jpeg`,
+  `${import.meta.env.BASE_URL}partners/deliveryasso.png`,
+  `${import.meta.env.BASE_URL}partners/Duke-University-Logo.png`,
+  `${import.meta.env.BASE_URL}partners/EPIC-ADRAP-PART.jpg`,
+  `${import.meta.env.BASE_URL}partners/habiba consulting.jpeg`,
+  `${import.meta.env.BASE_URL}partners/hfn.png`,
+  `${import.meta.env.BASE_URL}partners/IHI.webp`,
+  `${import.meta.env.BASE_URL}partners/lagosbs.jpeg`,
+  `${import.meta.env.BASE_URL}partners/mDoclogo.jpeg`,
+  `${import.meta.env.BASE_URL}partners/Nimsa.jpeg`,
+  `${import.meta.env.BASE_URL}partners/PSHAN-Logo.png`,
+  `${import.meta.env.BASE_URL}partners/USAID-Identity-2048x613.png`,
 ];
 
 export default function ProofBar() {
