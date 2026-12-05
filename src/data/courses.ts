@@ -69,7 +69,7 @@ export type Course = {
 const mamsallah: FacultyMember = {
   name: 'Dr. Mamsallah Faal-Omisore',
   role: 'Primary Care Physician & Clinical Educator',
-  headshot: '/falcuty/Mamsallah-280x280.jpg',
+  headshot: `${import.meta.env.BASE_URL}falcuty/Mamsallah-280x280.jpg`,
   alt: 'Professional headshot of Dr. Mamsallah Faal-Omisore',
   bio: [
     'Mamsallah is a primary care physician with additional qualifications in global health policy, infectious diseases and maternal and child health, and extensive experience in medical education and primary care research.',
@@ -80,7 +80,7 @@ const mamsallah: FacultyMember = {
 const chinonyerem: FacultyMember = {
   name: 'Dr. Chinonyerem Egekwu',
   role: 'Healthcare Quality Improvement Expert & Program Manager, HSDF',
-  headshot: '/falcuty/chinonyerem.jpg',
+  headshot: `${import.meta.env.BASE_URL}falcuty/chinonyerem.jpg`,
   alt: 'Professional headshot of Dr. Chinonyerem Egekwu',
   bio: [
     'Dr. Chinonyerem is a Healthcare Quality Improvement expert, Public Health technical advisor and a Manager (programs) with Health Strategy and Delivery Foundation (HSDF) in Nigeria. She has deep experience supporting national and sub-national governments to design and lead interventions that optimize service delivery, improve quality of care, patient satisfaction, and data for decision-making across the public and private health sectors.',
@@ -91,7 +91,7 @@ const chinonyerem: FacultyMember = {
 const cheluchi: FacultyMember = {
   name: 'Dr. Cheluchi Onyemelukwe',
   role: 'Lead Consultant, Health Ethics & Law Consulting',
-  headshot: '/falcuty/Dr Cheluchi-p-500.jpeg',
+  headshot: `${import.meta.env.BASE_URL}falcuty/Dr Cheluchi-p-500.jpeg`,
   alt: 'Professional headshot of Dr. Cheluchi Onyemelukwe',
   bio: [
     'Dr. Cheluchi Onyemelukwe is a health law, ethics and policy expert and Lead Consultant at Health Ethics and Law Consulting, which provides legal and policy advisory on the life sciences, health, gender and development matters.',
@@ -102,7 +102,7 @@ const cheluchi: FacultyMember = {
 const ifeoma: FacultyMember = {
   name: 'Mrs. Ifeoma Arowolo',
   role: 'Senior Associate, Health Ethics & Law Consulting (HELC)',
-  headshot: '/falcuty/Ifeoma.png',
+  headshot: `${import.meta.env.BASE_URL}falcuty/Ifeoma.png`,
   alt: 'Professional headshot of Mrs. Ifeoma Arowolo',
   bio: [
     'Mrs. Ifeoma is a Senior Associate at Health Ethics and Law Consulting (HELC) with over 10 years of experience offering legal expertise to clients in the healthcare and social sectors — hospitals, laboratories, digital health businesses, and international development organizations.',
@@ -113,7 +113,7 @@ const ifeoma: FacultyMember = {
 const kelechi: FacultyMember = {
   name: 'Mrs. Kelechi Ahamba',
   role: 'Finance Manager, Health Strategy and Delivery Foundation',
-  headshot: '/falcuty/Kelechi -p-500.jpg',
+  headshot: `${import.meta.env.BASE_URL}falcuty/Kelechi -p-500.jpg`,
   alt: 'Professional headshot of Kelechi Ahamba',
   bio: [
     'Kelechi Ahamba is a thoroughly trained, business minded Chartered Accountant with over 12 years of experience spanning Audit, Management consulting, Financial accounting and reporting, Inventory/Stock management, Grants management and reporting, Payroll management, Statutory compliance and Accounting systems implementation and administration.',
@@ -124,7 +124,7 @@ const kelechi: FacultyMember = {
 const isaac: FacultyMember = {
   name: 'Mr. Isaac Awua-Boateng',
   role: 'Chartered Accountant & Governance Practitioner',
-  headshot: '/falcuty/Mr Isaac.png',
+  headshot: `${import.meta.env.BASE_URL}falcuty/Mr Isaac.png`,
   alt: 'Professional headshot of Mr. Isaac Awua-Boateng',
   bio: [
     'Isaac Awua-Boateng, a Chartered Accountant with an EMBA in Project Management and a Bachelor of Commerce, offers two decades of expertise in Corporate Governance, Compliance, Conformance, and Performance.',
@@ -135,7 +135,7 @@ const isaac: FacultyMember = {
 const ebes: FacultyMember = {
   name: 'Dr. Ebes Esho',
   role: 'Managing Consultant, Bezalel Frontiers',
-  headshot: '/falcuty/Dr Ebes.png',
+  headshot: `${import.meta.env.BASE_URL}falcuty/Dr Ebes.png`,
   alt: 'Professional headshot of Dr. Ebes Esho',
   bio: [
     'Dr. Ebes Esho is the managing consultant at Bezalel Frontiers and the founder of Student Founders and Entrepreneurial Platform, a company limited by guarantee that promotes and advances business and entrepreneurship amongst students.',
@@ -146,7 +146,7 @@ const ebes: FacultyMember = {
 const delbar: FacultyMember = {
   name: 'Dr. Delbar Niroushak',
   role: 'Clinical Psychologist, MCC & Leadership Coach',
-  headshot: '/falcuty/Dr Delbarr-500.jpg',
+  headshot: `${import.meta.env.BASE_URL}falcuty/Dr Delbarr-500.jpg`,
   alt: 'Professional headshot of Dr. Delbar Niroushak',
   bio: [
     'Dr. Delbar Niroushak holds a PhD in Clinical Psychology and is Co-founder of Seamaticx and Coaching for Change Enterprise. As an MCC (Master Certified Coach) in Leadership and Business Coaching and an Agile Enterprise Coach, she brings deep expertise in high-stakes team decision making and communication.',
@@ -156,7 +156,7 @@ const delbar: FacultyMember = {
 const yewande: FacultyMember = {
   name: 'Dr. Yewande Ogundeji',
   role: 'Health Economist & Health Systems Specialist',
-  headshot: '/Dr Yewande.jpeg',
+  headshot: `${import.meta.env.BASE_URL}Dr Yewande.jpeg`,
   alt: 'Professional headshot of Dr. Yewande Ogundeji',
   bio: [
     'Dr. Yewande Ogundeji (PhD) is a health economist, health systems specialist, and international development leader with about 15 years of experience advancing public health and economic development in Africa through program leadership, implementation, academic research, and teaching.',

@@ -14,7 +14,7 @@ const faculty: Person[] = [
   {
     role: 'MBBS MSc MRCGP DRCOGDCH DTM&H',
     name: 'Dr. Mamsallah Faal-Omisore',
-    image: '/falcuty/Mamsallah-280x280.jpg',
+    image: `${import.meta.env.BASE_URL}falcuty/Mamsallah-280x280.jpg`,
     alt: 'Professional headshot of Dr. Mamsallah Faal-Omisore',
     bio: [
       'Mamsallah is a primary care physician with additional qualifications in global health policy, infectious diseases and maternal and child health. She has extensive experience in medical education and primary care research; all of which have proven invaluable in giving insights to addressing health challenges individually and collectively.',
@@ -27,7 +27,7 @@ const faculty: Person[] = [
   {
     role: 'MBBS',
     name: 'Dr. Chinonyerem Egekwu',
-    image: '/falcuty/chinonyerem.jpg',
+    image: `${import.meta.env.BASE_URL}falcuty/chinonyerem.jpg`,
     alt: 'Professional headshot of Dr. Chinonyerem Egekwu',
     bio: [
       'Dr. Chinonyerem is a Healthcare Quality Improvement expert, Public Health technical advisor and a Manager (programs) with Health Strategy and Delivery Foundation (HSDF) in Nigeria. Chinonyerem has deep experience supporting national and sub-national governments to design and lead interventions that seek to optimize service delivery, improve quality of care, patient satisfaction, and data for decision-making in the public and private health sectors and across diverse health market archetypes in Nigeria. In addition, she supports country teams to improve the prevention and care for Non-Communicable Diseases (NCD) and COVID-19.',
@@ -38,7 +38,7 @@ const faculty: Person[] = [
   {
     role: 'LLM, Law',
     name: 'Mrs. Ifeoma Arowolo',
-    image: '/falcuty/Ifeoma.png',
+    image: `${import.meta.env.BASE_URL}falcuty/Ifeoma.png`,
     alt: 'Professional headshot of Mrs. Ifeoma Arowolo',
     bio: [
       'Mrs. Ifeoma is a Senior Associate at Health Ethics and Law Consulting (HELC) (www.healthlaw.com.ng). She has over 10 years of experience and a demonstrated history of offering exceptional legal expertise to clients in the health care and social sectors. She provides legal services to health care businesses across the health care value chain – hospitals, laboratories, digital health care businesses, clients in the international development space. Furthermore, she provides extensive support across a range of issues including, patient safety, data privacy and protection law, public health, mental health, child health, nutrition, migration, dispute resolution, health financing etc.',
@@ -49,7 +49,7 @@ const faculty: Person[] = [
   {
     role: 'PhD, Law',
     name: 'Dr. Cheluchi Onyemelukwe',
-    image: '/falcuty/Dr Cheluchi-p-500.jpeg',
+    image: `${import.meta.env.BASE_URL}falcuty/Dr Cheluchi-p-500.jpeg`,
     alt: 'Professional headshot of Dr. Cheluchi Onyemelukwe',
     bio: [
       'Dr. Cheluchi Onyemelukwe is Lead Consultant at Health Ethics and Law Consulting, which provides cutting edge legal and policy advisory on the life sciences, health, gender, and other development matters.',
@@ -63,7 +63,7 @@ const faculty: Person[] = [
   {
     role: 'PHD CLINICAL PSYCHOLOGY, MCC',
     name: 'Dr. Delbar Niroushak',
-    image: '/falcuty/Dr Delbarr-500.jpg',
+    image: `${import.meta.env.BASE_URL}falcuty/Dr Delbarr-500.jpg`,
     alt: 'Professional headshot of Dr. Delbar Niroushak',
     bio: [
       'Meet Dr. Delbar Niroushak, a remarkable individual with a diverse range of expertise. With a Ph.D. in Clinical Psychology, she has established herself as a trailblazer in the field. Dr. Niroushak is not only the Co-founder of Seamaticx, the System of Empowerment and Accountability Management Solution, but also a Co-Founder of Coaching for Change Enterprise.',
@@ -73,7 +73,7 @@ const faculty: Person[] = [
   {
     role: 'AAT, ACA, MBA',
     name: 'Mrs. Kelechi Ahamba',
-    image: '/falcuty/Kelechi -p-500.jpg',
+    image: `${import.meta.env.BASE_URL}falcuty/Kelechi -p-500.jpg`,
     alt: 'Professional headshot of Kelechi Ahamba',
     bio: [
       'Kelechi Ahamba is a thoroughly trained, business minded Chartered Accountant with over 12 years of experience spanning across Audit, Management consulting, Financial accounting and reporting, Inventory/Stock management, Grants management and reporting, Payroll management, Statutory compliance and Accounting systems implementation and administration.',
@@ -85,7 +85,7 @@ const faculty: Person[] = [
   {
     role: 'PHD, MANAGEMENT',
     name: 'Dr. Ebes Esho',
-    image: '/falcuty/Dr Ebes.png',
+    image: `${import.meta.env.BASE_URL}falcuty/Dr Ebes.png`,
     alt: 'Professional headshot of Dr. Ebes Esho',
     bio: [
       'She is also the managing consultant at Bezalel Frontiers, and the founder of Student Founders and Entrepreneurial Platform, a company limited by guarantee that promotes and advances business and entrepreneurship amongst students. She was previously a lecturer at Covenant University, Nigeria, before proceeding for a resident postdoctoral research fellowship at the University of Johannesburg.',
@@ -96,7 +96,7 @@ const faculty: Person[] = [
   {
     role: 'EMBA',
     name: 'Mr. Isaac Awua-Boateng',
-    image: '/falcuty/Mr Isaac.png',
+    image: `${import.meta.env.BASE_URL}falcuty/Mr Isaac.png`,
     alt: 'Professional headshot of Mr. Isaac Awua-Boateng',
     bio: [
       'Isaac Awua-Boateng, a Chartered Accountant with an EMBA in Project Management and a Bachelor of Commerce, offers two decades of expertise in Corporate Governance, Compliance, Conformance, and Performance. With leadership roles in Banking, Finance and Program Management, Isaac has demonstrated strategic vision and financial acumen.',
@@ -111,7 +111,7 @@ const leadership: Person[] = [
   {
     role: 'Chief Executive Officer',
     name: 'Dr. Kelechi Ohiri',
-    image: '/Dr._Kelechi_Ohiri__CEO.jpg',
+    image: `${import.meta.env.BASE_URL}Dr._Kelechi_Ohiri__CEO.jpg`,
     alt: 'Professional headshot of Kelechi Ohiri',
     bio: [
       'Kelechi Ohiri is the Chief Executive of the Health Strategy and Delivery Foundation and Visiting Scientist at the Harvard School of Public Health. He was previously the Special Adviser to the Coordinating Minister of the Economy and Minister of Finance of Nigeria and also served as a Senior Adviser to two Ministers of Health in Nigeria.',
@@ -123,7 +123,7 @@ const leadership: Person[] = [
   {
     role: 'Board Member',
     name: 'Dr. Nneka Mobisson-Etuk',
-    image: '/Nneka Mobisson-Etuk.jpeg',
+    image: `${import.meta.env.BASE_URL}Nneka Mobisson-Etuk.jpeg`,
     alt: 'Professional headshot of Nneka Mobisson-Etuk',
     bio: [
       'Nneka Mobisson-Etuk is an MD, MBA, MPH, a 2014 World Economic Forum Young Global Leader and Yale Associate World Fellow, and Co-Founder and CEO at mDoc.',
@@ -136,7 +136,7 @@ const leadership: Person[] = [
   {
     role: 'Board Member',
     name: 'Dr. Muntaqa Umar-Sadiq',
-    image: '/Muntaqa Umar-Sadiq main.jpg',
+    image: `${import.meta.env.BASE_URL}Muntaqa Umar-Sadiq main.jpg`,
     alt: 'Professional headshot of Muntaqa Umar-Sadiq',
     bio: [
       'Muntaqa is Partner at Flint Atlantic Capital, an impact investments firm that aims to transform the healthcare landscape in Africa by leveraging deep insights to make high impact investments that unlock the market potential of the health sector across all stages of the value chain from early stage to growth stage companies.',
@@ -149,7 +149,7 @@ const leadership: Person[] = [
   {
     role: 'Board Member',
     name: 'Dr. Orode Omolara Doherty',
-    image: '/Orode Omolara Doherty.jpeg',
+    image: `${import.meta.env.BASE_URL}Orode Omolara Doherty.jpeg`,
     alt: 'Professional headshot of Orode Omolara Doherty',
     bio: [
       'Dr. Orode Doherty is a US Board-Certified Pediatrician and Public Health Physician and Medical Director of Ingress Health Partners, where she works on expanding integrated comprehensive primary healthcare employing a continuity of care model incorporating technology and behavior change at community level. She is a co-Founder of the African Children’s Hospitals Foundation, established with the aim of significantly expanding access for sick and injured children in Africa to quality specialty care at designated dedicated Pediatric centers.',
@@ -162,7 +162,7 @@ const leadership: Person[] = [
   {
     role: 'Director',
     name: 'Dr. Yewande Ogundeji',
-    image: '/Dr Yewande.jpeg',
+    image: `${import.meta.env.BASE_URL}Dr Yewande.jpeg`,
     alt: 'Professional headshot of Yewande Ogundeji',
     bio: [
       'Dr. Yewande Ogundeji (PhD) is a health economist, health systems specialist, and international development leader with about 15 years of experience advancing public health and economic development in Africa, Europe, and North America through program leadership, implementation, academic research, and teaching.',
@@ -175,7 +175,7 @@ const leadership: Person[] = [
   {
     role: 'Programme Manager',
     name: 'Mr. Adedayo Benjamin Falokun',
-    image: '/Falokun Adedayo Benjamin.jpeg',
+    image: `${import.meta.env.BASE_URL}Falokun Adedayo Benjamin.jpeg`,
     alt: 'Professional headshot of Adedayo Benjamin Falokun',
     bio: [
       'Adedayo is the programme manager at the Healthcare Leadership Academy (HLA).',
@@ -188,7 +188,7 @@ const leadership: Person[] = [
   {
     role: 'Technology Officer',
     name: 'Mr. Paul Akinwumi',
-    image: '/Paul Akinwumi.jpeg',
+    image: `${import.meta.env.BASE_URL}Paul Akinwumi.jpeg`,
     alt: 'Professional headshot of Paul Akinwumi',
     bio: [
       'Technology and digital-delivery specialist powering our online learning platforms.',

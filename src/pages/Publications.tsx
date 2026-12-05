@@ -109,11 +109,11 @@ export default function PublicationsPage() {
     [dbRows],
   );
 
-  const publications = library.length > 0 ? library : staticPublications;
+  const publications = library;
 
   const featured = useMemo(() => {
     const row = dbRows[0];
-    if (!row) return featuredPublication;
+    if (!row) return null;
     return {
       tag: row.categories[0] ?? 'Latest Publication',
       title: row.title,
@@ -194,47 +194,49 @@ export default function PublicationsPage() {
       </section>
 
       {/* Featured Publication */}
-      <section className="w-full px-margin-mobile md:px-margin-desktop py-[80px]">
-        <div>
-          <div className="bg-primary-container rounded-xl overflow-hidden shadow-lg flex flex-col md:flex-row">
-            <div className="md:w-1/2 relative min-h-[300px]">
-              {featured.image ? (
-                <img
-                  src={featured.image}
-                  alt={featured.alt}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-secondary/10 text-secondary">
-                  <FileText size={44} />
-                  <span className="font-label-bold text-label-bold uppercase tracking-wider">Publication</span>
+      {featured && (
+        <section className="w-full px-margin-mobile md:px-margin-desktop py-[80px]">
+          <div>
+            <div className="bg-primary-container rounded-xl overflow-hidden shadow-lg flex flex-col md:flex-row">
+              <div className="md:w-1/2 relative min-h-[300px]">
+                {featured.image ? (
+                  <img
+                    src={featured.image}
+                    alt={featured.alt}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-secondary/10 text-secondary">
+                    <FileText size={44} />
+                    <span className="font-label-bold text-label-bold uppercase tracking-wider">Publication</span>
+                  </div>
+                )}
+              </div>
+              <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-primary-container text-on-primary-container">
+                <span className="inline-block px-3 py-1 bg-surface-tint/20 text-on-primary rounded-full font-label-bold text-label-bold w-max mb-6">
+                  {featured.tag}
+                </span>
+                <h2 className="font-headline-md text-headline-md text-on-primary font-bold mb-4">
+                  {featured.title}
+                </h2>
+                <p className="font-body-md text-body-md text-on-primary mb-8">
+                  {featured.description}
+                </p>
+                <div className="flex items-center space-x-4">
+                  <button
+                    onClick={() => setDownloadTarget({ title: featured.title, fileUrl: featured.fileUrl })}
+                    className="flex items-center space-x-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:opacity-90 transition-opacity"
+                  >
+                    <Download size={20} />
+                    <span>Download Report</span>
+                  </button>
+                  <span className="font-body-sm text-body-sm text-on-primary">{featured.size}</span>
                 </div>
-              )}
-            </div>
-            <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-primary-container text-on-primary-container">
-              <span className="inline-block px-3 py-1 bg-surface-tint/20 text-on-primary rounded-full font-label-bold text-label-bold w-max mb-6">
-                {featured.tag}
-              </span>
-              <h2 className="font-headline-md text-headline-md text-on-primary font-bold mb-4">
-                {featured.title}
-              </h2>
-              <p className="font-body-md text-body-md text-on-primary mb-8">
-                {featured.description}
-              </p>
-              <div className="flex items-center space-x-4">
-                <button
-                  onClick={() => setDownloadTarget({ title: featured.title, fileUrl: featured.fileUrl })}
-                  className="flex items-center space-x-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:opacity-90 transition-opacity"
-                >
-                  <Download size={20} />
-                  <span>Download Report</span>
-                </button>
-                <span className="font-body-sm text-body-sm text-on-primary">{featured.size}</span>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Document Library Grid */}
       <section className="w-full px-margin-mobile md:px-margin-desktop py-[40px] pb-[120px]">

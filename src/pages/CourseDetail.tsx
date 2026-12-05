@@ -283,7 +283,11 @@ export default function CourseDetail() {
 
           <div className="mt-8 flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
             <div className="flex -space-x-2">
-              {['/falcuty/chinonyerem.jpg', '/falcuty/Ifeoma.png', '/falcuty/Dr Delbarr-500.jpg'].map((src) => (
+              {[
+                `${import.meta.env.BASE_URL}falcuty/chinonyerem.jpg`,
+                `${import.meta.env.BASE_URL}falcuty/Ifeoma.png`,
+                `${import.meta.env.BASE_URL}falcuty/Dr Delbarr-500.jpg`,
+              ].map((src) => (
                 <img
                   key={src}
                   src={src}

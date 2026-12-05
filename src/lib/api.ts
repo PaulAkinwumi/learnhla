@@ -150,9 +150,9 @@ export async function countRows(table: AdminTable): Promise<number> {
 
 export async function insertRow<T>(table: AdminTable, row: Record<string, unknown>): Promise<T> {
   const client = requireClient();
-  const { data, error } = await client.from(table).insert(row).select().single();
+  const { error } = await client.from(table).insert(row);
   if (error) throw error;
-  return data as T;
+  return row as T;
 }
 
 export async function updateRow<T>(table: AdminTable, id: string, patch: Record<string, unknown>): Promise<T> {

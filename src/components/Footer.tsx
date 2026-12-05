@@ -46,7 +46,7 @@ export default function Footer() {
           </p>
         </div>
         <div className="font-body-sm text-body-sm text-on-primary opacity-60 mt-8">
-          © 2024 HLA Africa. All rights reserved.
+          © 2026 HLA Africa. All rights reserved.
         </div>
       </div>
       <div className="col-span-12 md:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
