@@ -27,7 +27,7 @@ const navItems = [
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link to="/admin" onClick={onNavigate} className="flex items-center gap-2.5">
-      <img src="/alogo500.png" alt="HLA Africa" className="h-10 w-auto shrink-0" />
+      <img src={`${import.meta.env.BASE_URL}alogo500.png`} alt="HLA Africa" className="h-10 w-auto shrink-0" />
       <span className="flex flex-col leading-none">
         <span className="text-sm font-extrabold tracking-tight text-on-background">HLA AFRICA</span>
         <span className="text-[10px] font-semibold text-secondary tracking-widest uppercase mt-0.5">

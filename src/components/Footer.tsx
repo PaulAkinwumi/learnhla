@@ -40,7 +40,7 @@ export default function Footer() {
     <footer className="charcoal-scheme w-full py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-12 gap-gutter bg-primary border-t border-primary-container mt-auto">
       <div className="col-span-12 md:col-span-4 mb-8 md:mb-0 flex flex-col justify-between">
         <div>
-          <img src="/alogo500.png" alt="HLA Africa" className="h-14 w-auto mb-4" />
+          <img src={`${import.meta.env.BASE_URL}alogo500.png`} alt="HLA Africa" className="h-14 w-auto mb-4" />
           <p className="font-body-sm text-body-sm text-on-primary opacity-80 max-w-sm">
             Empowering healthcare leaders across Africa through rigorous education and strategic capacity building.
           </p>

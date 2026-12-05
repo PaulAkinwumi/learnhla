@@ -19,7 +19,7 @@ export default function Navbar() {
     <nav className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
       <div className="flex items-center gap-8">
         <Link to="/" className="flex items-center">
-          <img src="/alogo500.png" alt="HLA Africa" className="h-12 w-auto" />
+          <img src={`${import.meta.env.BASE_URL}alogo500.png`} alt="HLA Africa" className="h-12 w-auto" />
         </Link>
         <ul className="hidden md:flex gap-8">
           {navLinks.map((link) => (
