@@ -91,7 +91,7 @@ export default function EnrollPage() {
   useEffect(() => {
     if (!course) return;
     const prev = document.title;
-    document.title = `${course.title} – Program Enrollment Form | HLA Africa`;
+    document.title = `${course.title} – Programme Enrolment Form | HLA Africa`;
     return () => {
       document.title = prev;
     };
@@ -103,7 +103,7 @@ export default function EnrollPage() {
         <ShieldCheck size={48} className="text-secondary" />
         <h1 className="font-headline-md text-headline-md text-on-background">This course could not be found.</h1>
         <p className="font-body-lg text-body-lg text-on-surface-variant">
-          It may have been moved or is no longer open for enrollment.
+          It may have been moved or is no longer open for enrolment.
         </p>
         <Link
           to="/courses"
@@ -172,7 +172,7 @@ export default function EnrollPage() {
             <ArrowLeft size={14} /> Back to course
           </Link>
           <h1 className="mt-4 font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-background uppercase">
-            Program Enrollment Form
+            Programme Enrolment Form
           </h1>
           <p className="font-body-md text-body-md font-medium text-on-surface-variant mt-1">{course.title}</p>
         </section>
@@ -183,7 +183,7 @@ export default function EnrollPage() {
             <span className="w-16 h-16 rounded-full bg-secondary/10 text-secondary flex items-center justify-center mx-auto">
               <CheckCircle2 size={32} />
             </span>
-            <h2 className="mt-6 font-headline-md text-headline-md text-on-background">Enrollment received</h2>
+            <h2 className="mt-6 font-headline-md text-headline-md text-on-background">Enrolment received</h2>
             <p className="mt-3 font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
               Thank you for applying to <span className="font-semibold text-on-background">{course.title}</span>. Our
               admissions team will review your submission and respond to the email address you provided within a few
@@ -363,7 +363,7 @@ export default function EnrollPage() {
                 </div>
                 <div>
                   <label className="hla-label" htmlFor="organization-name">
-                    Facility / Organization Name <span className="text-secondary">*</span>
+                    Facility / Organisation Name <span className="text-secondary">*</span>
                   </label>
                   <input
                     className="hla-input w-full px-3 py-2"
@@ -421,7 +421,7 @@ export default function EnrollPage() {
                     <span className="text-secondary">*</span>
                   </label>
                   <p className="text-xs text-outline mb-2">
-                    What specifically are you or your organization hoping to achieve from this training?
+                    What specifically are you or your organisation hoping to achieve from this training?
                   </p>
                   <textarea
                     className="hla-input w-full p-3 resize-y"
@@ -514,7 +514,7 @@ export default function EnrollPage() {
                   disabled={submitting}
                   className="inline-flex items-center justify-center px-7 py-2.5 text-sm font-bold tracking-wide text-on-primary bg-secondary hover:opacity-90 active:opacity-80 rounded transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <span>{submitting ? 'Submitting…' : 'Complete Enrollment'}</span>
+                  <span>{submitting ? 'Submitting…' : 'Complete Enrolment'}</span>
                   <ArrowRight size={16} className="ml-2" />
                 </button>
               </div>

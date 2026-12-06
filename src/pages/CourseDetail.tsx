@@ -13,10 +13,10 @@ import {
   Laptop,
   Lock,
   Mail,
+  Megaphone,
   PlayCircle,
   Quote,
   ShieldCheck,
-  Sparkles,
   MapPin,
   Globe,
   School,
@@ -224,7 +224,7 @@ export default function CourseDetail() {
       <div className="flex-grow pt-[120px] pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full flex flex-col items-center gap-8 text-center">
         <ShieldCheck size={48} className="text-secondary" />
         <h1 className="font-headline-md text-headline-md text-on-background">This course could not be found.</h1>
-        <p className="font-body-lg text-body-lg text-on-surface-variant">It may have been moved or is no longer open for enrollment.</p>
+        <p className="font-body-lg text-body-lg text-on-surface-variant">It may have been moved or is no longer open for enrolment.</p>
         <Link
           to="/courses"
           className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
@@ -241,15 +241,16 @@ export default function CourseDetail() {
     : 'Request a quote';
 
   return (
-    <div className="flex-grow pt-[120px] pb-24 px-margin-mobile md:px-margin-desktop w-full flex flex-col gap-y-20 md:gap-y-[120px]">
-      {/* ===== Hero ===== */}
-      <div className="flex items-center justify-center gap-3 bg-secondary text-on-primary px-margin-mobile py-3 rounded-lg font-body-sm text-body-sm text-center">
-        <Sparkles size={16} className="shrink-0" />
+    <div className="flex-grow pb-24 px-margin-mobile md:px-margin-desktop w-full flex flex-col">
+      {/* ===== Discount bar ===== */}
+      <div className="sticky top-20 z-40 -mx-margin-mobile md:-mx-margin-desktop flex items-center justify-center gap-3 bg-secondary text-on-primary px-margin-mobile py-3 font-body-sm text-body-sm text-center shadow-md">
+        <Megaphone size={16} className="shrink-0" />
         <span>
-          Ends soon! Enroll now to enjoy a discount of 10% immediately. Apply to join the next cohort.
+          Ends soon! Enrol now to enjoy a discount of 10% immediately. Apply to join the next cohort.
         </span>
       </div>
 
+      <div className="pt-10 md:pt-14 flex flex-col gap-y-20 md:gap-y-[120px]">
       <section className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-7">
           <h1 className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-background mb-6">
@@ -277,27 +278,23 @@ export default function CourseDetail() {
               to={`/courses/${course.slug}/enroll`}
               className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-4 rounded inline-flex items-center gap-2 uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
             >
-              Enroll Now <ArrowRight size={16} />
+              Enrol Now <ArrowRight size={16} />
             </Link>
           </div>
 
           <div className="mt-8 flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
             <div className="flex -space-x-2">
-              {[
-                `${import.meta.env.BASE_URL}falcuty/chinonyerem.jpg`,
-                `${import.meta.env.BASE_URL}falcuty/Ifeoma.png`,
-                `${import.meta.env.BASE_URL}falcuty/Dr Delbarr-500.jpg`,
-              ].map((src) => (
+              {course.faculty.map((person) => (
                 <img
-                  key={src}
-                  src={src}
-                  alt=""
+                  key={person.name}
+                  src={person.headshot}
+                  alt={person.name}
                   className="w-9 h-9 rounded-full object-cover border-2 border-surface-container-lowest"
                 />
               ))}
             </div>
             <span>
-              Taught by <span className="font-semibold text-on-background">{course.faculty.length} senior faculty</span>.
+              Taught by <span className="font-semibold text-on-background">{course.faculty.length} senior {course.faculty.length === 1 ? 'faculty member' : 'faculty'}</span>.
             </span>
           </div>
         </div>
@@ -313,7 +310,7 @@ export default function CourseDetail() {
           <div className="mt-8 grid grid-cols-2 gap-3">
             <div className="bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3">
               <p className="font-headline-sm text-headline-sm text-secondary font-bold">{course.seatsLeft > 0 ? course.seatsLeft : 'Open'}</p>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">{course.seatsLeft > 0 ? 'seats left in this cohort' : 'rolling enrollment'}</p>
+              <p className="font-body-sm text-body-sm text-on-surface-variant">{course.seatsLeft > 0 ? 'seats left in this cohort' : 'rolling enrolment'}</p>
             </div>
             <div className="bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3">
               <p className="font-headline-sm text-headline-sm text-secondary font-bold">{course.tuition}</p>
@@ -644,17 +641,19 @@ export default function CourseDetail() {
               to={`/courses/${course.slug}/enroll`}
               className="font-label-bold text-label-bold bg-on-primary text-primary px-8 py-4 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
             >
-              Enroll Now <ArrowRight size={16} className="inline" />
+              Enrol Now <ArrowRight size={16} className="inline" />
             </Link>
-            <a
-              href="mailto:info@hlaafrica.org"
+            <Link
+              to="/courses"
               className="font-label-bold text-label-bold text-on-primary border border-on-primary/40 px-8 py-4 rounded uppercase tracking-wider hover:bg-on-primary/10 transition-colors duration-200 inline-flex items-center"
             >
-              Syllabus
-            </a>
+              Browse Courses
+            </Link>
           </div>
         </div>
       </section>
+
+      </div>
 
       {/* ===== Modals & drawer ===== */}
       {showSponsorship && (
@@ -662,7 +661,7 @@ export default function CourseDetail() {
           <div className="flex flex-col gap-6">
             <p className="font-body-md text-body-md text-on-surface-variant">
               Sponsoring a team is the fastest way to build a critical mass of leadership capability inside your institution.
-              Your sponsorship expert will tailor a package around your goals.
+              Share your goals and our admissions team will tailor a sponsorship package around them.
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
@@ -679,14 +678,14 @@ export default function CourseDetail() {
             </div>
             <div className="flex flex-wrap gap-4 items-center">
               <Link
-                to="/contact"
+                to="/services#intake-form"
                 onClick={() => setShowSponsorship(false)}
                 className="font-label-bold text-label-bold bg-secondary text-on-primary px-6 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
               >
-                Talk to a sponsorship expert
+                Talk to the admissions team
               </Link>
               <span className="font-body-sm text-body-sm text-on-surface-variant inline-flex items-center gap-2">
-                <Mail size={16} /> admissions@hla.africa
+                <Mail size={16} /> info@hlaafrica.org
               </span>
             </div>
           </div>

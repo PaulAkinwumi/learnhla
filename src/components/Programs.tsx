@@ -6,10 +6,10 @@ const programs = [
     badge: 'PCC',
     audience: 'Clinical Professionals',
     duration: '4 Weeks | Hybrid',
-    title: 'Patient-Centered Care',
+    title: 'Patient-Centred Care',
     slug: 'patient-centered-care',
     image:
-      'https://images.pexels.com/photos/39192368/pexels-photo-39192368.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}pcc-banner.jpeg`,
     alt: 'Doctor holding a tablet in a modern clinic',
   },
   {
@@ -19,7 +19,7 @@ const programs = [
     title: 'Healthcare Financial Management',
     slug: 'healthcare-financial-management',
     image:
-      'https://images.pexels.com/photos/6801639/pexels-photo-6801639.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}hfm-banner.jpeg`,
     alt: 'Financial data analysis dashboard',
   },
   {
@@ -29,7 +29,7 @@ const programs = [
     title: 'Health Board Governance Programme',
     slug: 'health-board-governance-programme',
     image:
-      'https://images.pexels.com/photos/7433847/pexels-photo-7433847.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}hbgp-banner.jpg`,
     alt: 'Board meeting of healthcare policy makers',
   },
   {
@@ -39,7 +39,7 @@ const programs = [
     title: 'Healthcare Executive Leadership Programme',
     slug: 'healthcare-executive-leadership-programme',
     image:
-      'https://images.pexels.com/photos/5452233/pexels-photo-5452233.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}help-banner.jpeg`,
     alt: 'Senior healthcare executive reviewing strategic documents',
   },
   {
@@ -49,7 +49,7 @@ const programs = [
     title: 'Self-Mastery Skills and Leadership Development',
     slug: 'self-mastery-skills-and-leadership-development',
     image:
-      'https://images.pexels.com/photos/5407212/pexels-photo-5407212.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}slep-banner.jpg`,
     alt: 'Healthcare professional examining an X-ray on a tablet',
   },
   {
@@ -59,7 +59,7 @@ const programs = [
     title: 'Dealing With Stress',
     slug: 'dealing-with-stress',
     image:
-      'https://images.pexels.com/photos/11198232/pexels-photo-11198232.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}dws-banner.jpeg`,
     alt: 'Hospital vital signs monitor with medical readings',
   },
   {
@@ -69,7 +69,7 @@ const programs = [
     title: 'Effectively Managing Workload under Hectic Conditions',
     slug: 'effectively-managing-workload-under-hectic-conditions',
     image:
-      'https://images.pexels.com/photos/8413323/pexels-photo-8413323.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}etm-banner.jpeg`,
     alt: 'Medical professional reviewing a scan',
   },
   {
@@ -79,7 +79,7 @@ const programs = [
     title: 'Leadership Enhancement and Accountability for the Public Sector',
     slug: 'leadership-enhancement-and-accountability-for-the-public-sector',
     image:
-      'https://images.pexels.com/photos/6949931/pexels-photo-6949931.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      `${import.meta.env.BASE_URL}leap-banner.jpeg`,
     alt: 'Healthcare leadership seminar in Africa',
   },
 ];
@@ -89,7 +89,7 @@ export default function Programs() {
     <section id="programs" className="w-full px-margin-mobile md:px-margin-desktop py-24">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
         <div>
-          <h2 className="font-headline-md text-headline-md text-on-background mb-4">Our Programs</h2>
+          <h2 className="font-headline-md text-headline-md text-on-background mb-4">Our Programmes</h2>
           <p className="font-body-md text-body-md text-on-surface-variant max-w-xl">
             Rigorous academic curricula designed specifically for the complex challenges of African health systems.
           </p>
@@ -98,7 +98,7 @@ export default function Programs() {
           className="hidden md:flex items-center gap-2 font-label-bold text-label-bold text-primary whitespace-nowrap"
           to="/courses"
         >
-          View All Programs <ArrowUpRight size={16} />
+          View All Programmes <ArrowUpRight size={16} />
         </Link>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
@@ -130,7 +130,7 @@ export default function Programs() {
                 {p.title}
               </h3>
               <div className="flex items-center justify-between pt-4 border-t border-surface-container-highest mt-auto">
-                <span className="font-label-bold text-label-bold text-primary">View Syllabus &amp; Apply</span>
+                <span className="font-label-bold text-label-bold text-primary">Browse Courses</span>
                 <ArrowRight size={18} className="text-primary group-hover:translate-x-1 transition-transform" />
               </div>
             </div>

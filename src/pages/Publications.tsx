@@ -16,60 +16,6 @@ type PublicationCard = {
   fileUrl: string | null;
 };
 
-const staticPublications: PublicationCard[] = [
-  {
-    id: 1,
-    tags: ['PublicHealth', 'Financing'],
-    title: 'Sustainable Financing for NCDs in Sub-Saharan Africa',
-    description:
-      'An analysis of current funding models and proposed frameworks for sustainable non-communicable disease management.',
-    date: 'Oct 2024',
-    size: 'PDF • 1.2MB',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDYDJs4gD88jIyoACojMBtd14cayMg6_KOC9sie4zJKzZgclY91dHEJqFs2uhCrCq-D1OyZtwEQucfL8AaWn6Jj9ktdTLGV5s0Bwniv4qIpVrJcunDtFocFE62vS26X9mx8fDoW5vlV5aUYxm7kfBAgPoFFj9U83D2-nUnia75k1G5tdBp9vO_OrdCs4xm-0kleesW6WnunhoGurGOlj74XmaMGzIaaJltY0hxpxnYdMTgV7v4MVEaZfQ',
-    alt: 'A professional document cover depicting sustainable financing in healthcare.',
-    fileUrl: null,
-  },
-  {
-    id: 2,
-    tags: ['Governance', 'Policy'],
-    title: 'Strengthening Institutional Frameworks Post-Pandemic',
-    description:
-      'Policy recommendations for building resilient health sector governance structures based on recent crisis responses.',
-    date: 'Sep 2024',
-    size: 'PDF • 2.4MB',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCh__6B-D1BYadj9BAuTgYpgmjXu48zwf8DF4WrRTKu-8stfDSA5_AubdE8X-D2CTVNIoGk8L6VQrUTA4pdZhvXvQjH3EW_18nRi3k32BBWbvc7J1EGBmbdF7o1UAsiqtxBDtbGSm9yITzLzrRL-6bE9cyHssc8GYyNgyl56DlTxTVnvL0RGum1xEqJG1l9sh37yB2sTPmOfSCJzskIdfLbEXsLI4U1C1Srk3udqMMwWHT7G29m_sy5gw',
-    alt: 'A minimalist document cover focusing on healthcare governance.',
-    fileUrl: null,
-  },
-  {
-    id: 3,
-    tags: ['DigitalHealth', 'Innovation'],
-    title: 'Digital Transformation in Primary Care Settings',
-    description:
-      'A case study review of successful digital health implementations in rural primary care facilities across East Africa.',
-    date: 'Aug 2024',
-    size: 'PDF • 3.1MB',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuACtnLMs5NQtjlPqOmDndyPVZAtXd8Sj0XOCKnO3_dkKStlDjPILxzHYIdsUDE54NzTk8HD1HlxqQCak6GagbOhgmm8rQx-wdgihKpZyMrdkEnK2oPjCNMqrgJDLO4ZLXFKCs52nk2Cx1b_Syrzx38pSKonkyNvTvJhUd_EBN8BHRJYXalFqycwNCiP7nWI_4V8HtPEc91gdI2KQq8y81h6Wzm6sWrawSFOFA0yWBJDAkMhiry3xsM4ag',
-    alt: 'A data-driven report cover focused on digital health integration.',
-    fileUrl: null,
-  },
-];
-
-const featuredPublication = {
-  tag: 'Flagship Report 2024',
-  title: 'The State of Healthcare Leadership in Sub-Saharan Africa',
-  description:
-    'Our comprehensive annual analysis of leadership capacity, institutional resilience, and policy frameworks shaping the future of health systems across the continent.',
-  size: 'PDF (4.5 MB)',
-  image:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDfbNHwwI5VOnh3rfa_kq9etB7nIg-MmEE6EWYo1hMh83aL_qnN2U8Ob11DJlmqsLrkID_ZJPK7Vt7FOfseiKi470xiVaxV0GJ8RKTQA32WunDfYKIGNGRSzrvGYq7w5BevgwhCcBIC2ct9J3HkpMVmSBUepscxDm1-MfDbpsCqBl8YincwPrGaYXFN-gl91z7P2NF2QgmfGjWQoaah3gHkVlXwqt75AGXRvR2lpv0LaTuU_tffbL9SzQ',
-  alt: 'A professional cover image for a healthcare report with abstract geometric shapes in deep executive blue and clinical teal.',
-  fileUrl: null as string | null,
-};
-
 type DownloadTarget = { title: string; fileUrl: string | null };
 
 export default function PublicationsPage() {

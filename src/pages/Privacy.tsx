@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
           By accessing our website (the "Website") or our Learning Management System ("LMS"), (together, "Platforms"), or
           by accepting our Terms and Conditions (the "Terms") or any other terms that incorporate this Privacy Policy by
-          reference, you agree on behalf of yourself and any organization that you represent (together, "you" or the
+          reference, you agree on behalf of yourself and any organisation that you represent (together, "you" or the
           "User") that you have read and understood this Privacy Policy and that you consent to the collection, use, and
           sharing of information (subject to the terms herein) for the purpose of providing information and services
           aimed at improving the capacity of healthcare leaders in Africa who excel in governance and the provision of

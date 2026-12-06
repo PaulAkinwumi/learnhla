@@ -88,8 +88,8 @@ export default function AdminEnrollment() {
   return (
     <div className="space-y-8">
       <SectionHeader
-        title="Enrollment"
-        subtitle="Participants enrolled for programs and their form submissions."
+        title="Enrolment"
+        subtitle="Participants enrolled for programmes and their form submissions."
         action={
           <button type="button" className="inline-flex items-center gap-2 px-4 py-2.5 border border-outline-variant rounded-lg font-label-bold text-label-bold uppercase tracking-wider text-on-background hover:bg-surface-container-low transition-colors disabled:opacity-50" onClick={exportCsv} disabled={rows.length === 0}>
             <Download size={16} />
@@ -101,9 +101,9 @@ export default function AdminEnrollment() {
       {error && <ErrorBanner message={error} />}
 
       <MetricsGrid>
-        <MetricCard label="Total submissions" value={rows.length} icon={<Users size={18} />} hint="Enrollment form responses" />
+        <MetricCard label="Total submissions" value={rows.length} icon={<Users size={18} />} hint="Enrolment form responses" />
         <MetricCard label="Certified" value={metrics.certified} icon={<BadgeCheck size={18} />} hint="Confirmed the declaration" />
-        <MetricCard label="Programs" value={metrics.programs} icon={<GraduationCap size={18} />} hint="Distinct programs applied to" />
+        <MetricCard label="Programmes" value={metrics.programs} icon={<GraduationCap size={18} />} hint="Distinct programmes applied to" />
         <MetricCard label="Countries" value={metrics.countries} icon={<Globe2 size={18} />} hint="Countries of residence" />
       </MetricsGrid>
 
@@ -113,20 +113,20 @@ export default function AdminEnrollment() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name, email, program or country…"
+          placeholder="Search by name, email, programme or country…"
           className={`${inputCls} pl-9`}
         />
       </div>
 
       {loading ? (
-        <LoadingRows label="Loading enrollments…" />
+        <LoadingRows label="Loading enrolments…" />
       ) : rows.length === 0 ? (
         <EmptyState
-          title="No enrollments yet"
-          message="Submissions from the program enrollment form will appear here as soon as participants register."
+          title="No enrolments yet"
+          message="Submissions from the programme enrolment form will appear here as soon as participants register."
         />
       ) : filtered.length === 0 ? (
-        <EmptyState title="No matching participants" message="No enrollment matches your search. Try a different name, email or program." />
+        <EmptyState title="No matching participants" message="No enrolment matches your search. Try a different name, email or programme." />
       ) : (
         <div className="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant overflow-hidden">
           <div className="hidden md:grid grid-cols-12 gap-4 px-5 py-3 bg-surface-container-low border-b border-outline-variant font-label-bold text-label-bold text-outline uppercase tracking-wider">
@@ -196,7 +196,7 @@ export default function AdminEnrollment() {
 
             <DetailGroup title="Professional information">
               <Detail label="Highest education level" value={selected.education_level} />
-              <Detail label="Facility / Organization" value={selected.organization} />
+              <Detail label="Facility / Organisation" value={selected.organization} />
               <Detail label="Job title / Role" value={selected.job_title} />
               <Detail label="Current responsibilities" value={selected.responsibilities} wide />
               <Detail label="Key challenges" value={selected.key_challenges} wide />
@@ -204,8 +204,8 @@ export default function AdminEnrollment() {
             </DetailGroup>
 
             <DetailGroup title="Referral & certification">
-              <Detail label="How they heard about the program" value={selected.referral_source} />
-              <Detail label="Program applied for" value={selected.course_title} />
+              <Detail label="How they heard about the programme" value={selected.referral_source} />
+              <Detail label="Programme applied for" value={selected.course_title} />
             </DetailGroup>
           </div>
         </Modal>

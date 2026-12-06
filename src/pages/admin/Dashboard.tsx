@@ -5,6 +5,7 @@ import {
   ClipboardList,
   FileText,
   FolderOpen,
+  Handshake,
   Lightbulb,
   MessagesSquare,
   MonitorPlay,
@@ -25,9 +26,9 @@ import { formatDateTime } from '@/lib/format';
 const sections = [
   {
     to: '/admin/enrollment',
-    label: 'Enrollment',
+    label: 'Enrolment',
     icon: ClipboardList,
-    description: 'Participant registrations and program form submissions.',
+    description: 'Participant registrations and programme form submissions.',
     key: 'enrollments' as const,
   },
   {
@@ -58,6 +59,13 @@ const sections = [
     description: 'Contact us form submissions from the public site.',
     key: 'inquiries' as const,
   },
+  {
+    to: '/admin/service-requests',
+    label: 'Service Requests',
+    icon: Handshake,
+    description: 'Tailored training and advisory requests.',
+    key: 'service_requests' as const,
+  },
 ];
 
 export default function AdminDashboard() {
@@ -78,10 +86,10 @@ export default function AdminDashboard() {
 
       <MetricsGrid>
         <MetricCard
-          label="Enrollments"
+          label="Enrolments"
           value={value(counts?.enrollments ?? null)}
           icon={<ClipboardList size={18} />}
-          hint="Program form submissions"
+          hint="Programme form submissions"
         />
         <MetricCard
           label="Webinars"
@@ -114,10 +122,16 @@ export default function AdminDashboard() {
           hint="Contact form submissions"
         />
         <MetricCard
+          label="Service requests"
+          value={value(counts?.service_requests ?? null)}
+          icon={<Handshake size={18} />}
+          hint="Tailored training requests"
+        />
+        <MetricCard
           label="Total content"
           value={
             counts
-              ? resourcesTotal! + counts.enrollments + counts.webinars + counts.publications + counts.insights + counts.inquiries
+              ? resourcesTotal! + counts.enrollments + counts.webinars + counts.publications + counts.insights + counts.inquiries + counts.service_requests
               : 0
           }
           icon={<BarChart3 size={18} />}
@@ -173,11 +187,11 @@ export default function AdminDashboard() {
         </div>
       </section>
 
-      {/* Recent enrollments */}
+      {/* Recent enrolments */}
       <section>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-label-bold text-label-bold text-outline uppercase tracking-wider">
-            Recent enrollments
+            Recent enrolments
           </h2>
           <Link
             to="/admin/enrollment"
@@ -187,13 +201,13 @@ export default function AdminDashboard() {
           </Link>
         </div>
         {loading ? (
-          <LoadingRows label="Loading enrollments…" />
+          <LoadingRows label="Loading enrolments…" />
         ) : error ? (
           <ErrorBanner message={error} />
         ) : enrollments.length === 0 ? (
           <EmptyState
-            title="No enrollments yet"
-            message="Submissions from the program enrollment form will appear here."
+            title="No enrolments yet"
+            message="Submissions from the programme enrolment form will appear here."
           />
         ) : (
           <div className="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant">

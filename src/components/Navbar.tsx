@@ -19,7 +19,16 @@ export default function Navbar() {
     <nav className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
       <div className="flex items-center gap-8">
         <Link to="/" className="flex items-center">
-          <img src={`${import.meta.env.BASE_URL}alogo500.png`} alt="HLA Africa" className="h-12 w-auto" />
+          <img
+            src={`${import.meta.env.BASE_URL}alogo500.png`}
+            alt="HLA Africa"
+            className="h-12 w-auto dark:hidden"
+          />
+          <img
+            src={`${import.meta.env.BASE_URL}hla white logo.png`}
+            alt="HLA Africa"
+            className="h-12 w-auto hidden dark:block"
+          />
         </Link>
         <ul className="hidden md:flex gap-8">
           {navLinks.map((link) => (
@@ -39,9 +48,12 @@ export default function Navbar() {
         </ul>
       </div>
       <div className="flex items-center gap-4">
-        <button className="hidden md:block font-label-bold text-label-bold text-primary px-4 py-2 border border-outline-variant rounded hover:bg-surface-container-low transition-colors duration-200">
+        <Link
+          to="/services#intake-form"
+          className="hidden md:block font-label-bold text-label-bold text-primary px-4 py-2 border border-outline-variant rounded hover:bg-surface-container-low transition-colors duration-200"
+        >
           Enterprise Inquiries
-        </button>
+        </Link>
         <Link
           to="/courses"
           className="font-label-bold text-label-bold bg-primary text-on-primary px-6 py-2 rounded"
@@ -76,9 +88,13 @@ export default function Navbar() {
               </li>
             ))}
             <li>
-              <button className="font-label-bold text-label-bold text-primary px-4 py-2 border border-outline-variant rounded w-full">
+              <Link
+                to="/services#intake-form"
+                onClick={() => setOpen(false)}
+                className="block text-center font-label-bold text-label-bold text-primary px-4 py-2 border border-outline-variant rounded w-full"
+              >
                 Enterprise Inquiries
-              </button>
+              </Link>
             </li>
           </ul>
         </div>

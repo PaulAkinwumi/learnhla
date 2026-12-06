@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { listRows, type Insight as InsightRow } from '@/lib/api';
 import { isSupabaseConfigured } from '@/lib/supabase';
 

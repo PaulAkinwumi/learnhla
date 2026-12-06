@@ -9,6 +9,7 @@ import AdminPublications from '@/pages/admin/Publications';
 import AdminInsights from '@/pages/admin/Insights';
 import AdminResources from '@/pages/admin/Resources';
 import AdminInquiries from '@/pages/admin/Inquiries';
+import AdminServiceRequests from '@/pages/admin/ServiceRequests';
 import Home from '@/pages/Home';
 import ServicesPage from '@/pages/ServicesPage';
 import CoursesPage from '@/pages/CoursesPage';
@@ -55,6 +56,7 @@ function App() {
           <Route path="insights" element={<AdminInsights />} />
           <Route path="resources" element={<AdminResources />} />
           <Route path="inquiries" element={<AdminInquiries />} />
+          <Route path="service-requests" element={<AdminServiceRequests />} />
         </Route>
       </Routes>
     </BrowserRouter>

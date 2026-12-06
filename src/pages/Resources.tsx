@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, PlayCircle } from 'lucide-react';
+import { PlayCircle } from 'lucide-react';
 import { listRows, youtubeThumb, youtubeWatchUrl, type GalleryImage, type VideoArchive, type AlumniStory, type NewsPost } from '@/lib/api';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
@@ -52,7 +52,7 @@ export default function ResourcesPage() {
       <header className="py-24 px-margin-mobile md:px-margin-desktop text-center">
         <h1 className="font-display-lg text-display-lg text-on-background mb-6">Resource Hub</h1>
         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto">
-          Access our comprehensive archive of training materials, impact stories, and organizational updates. Designed to
+          Access our comprehensive archive of training materials, impact stories, and organisational updates. Designed to
           support continued excellence in healthcare leadership.
         </p>
       </header>

@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FileText,
   FolderOpen,
+  Handshake,
   LayoutDashboard,
   Lightbulb,
   Menu,
@@ -16,12 +17,13 @@ import {
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/admin/enrollment', label: 'Enrollment', icon: ClipboardList },
+  { to: '/admin/enrollment', label: 'Enrolment', icon: ClipboardList },
   { to: '/admin/webinars', label: 'Webinar', icon: MonitorPlay },
   { to: '/admin/publications', label: 'Publications', icon: FileText },
   { to: '/admin/insights', label: 'Insights', icon: Lightbulb },
   { to: '/admin/resources', label: 'Resources', icon: FolderOpen },
   { to: '/admin/inquiries', label: 'Inquiries', icon: MessagesSquare },
+  { to: '/admin/service-requests', label: 'Service Requests', icon: Handshake },
 ];
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {

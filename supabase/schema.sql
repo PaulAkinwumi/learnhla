@@ -112,6 +112,17 @@ create table if not exists public.inquiries (
   message text not null
 );
 
+-- ---------- Service requests (tailored training / advisory request form) ----------
+create table if not exists public.service_requests (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  full_name text not null,
+  email text not null,
+  organization_type text,
+  budget_range text,
+  scope text not null
+);
+
 -- ---------- Publication downloads (publication download form) ----------
 create table if not exists public.publication_downloads (
   id uuid primary key default gen_random_uuid(),
@@ -143,7 +154,7 @@ begin
   foreach t in array array[
     'enrollments', 'webinars', 'publications', 'insights',
     'gallery_images', 'video_archives', 'alumni_stories', 'news_posts',
-    'inquiries', 'publication_downloads'
+    'inquiries', 'publication_downloads', 'service_requests'
   ] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "anon full access" on public.%I', t);
@@ -174,7 +185,7 @@ do $$
 declare
   t text;
 begin
-  foreach t in array array['enrollments', 'inquiries', 'publication_downloads'] loop
+  foreach t in array array['enrollments', 'inquiries', 'publication_downloads', 'service_requests'] loop
     execute format('drop policy if exists "public submit form" on public.%I', t);
     execute format(
       'create policy "public submit form" on public.%I for insert to anon, authenticated with check (true)', t);

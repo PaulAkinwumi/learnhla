@@ -100,6 +100,16 @@ export type Inquiry = {
   message: string;
 };
 
+export type ServiceRequest = {
+  id: string;
+  created_at: string;
+  full_name: string;
+  email: string;
+  organization_type: string | null;
+  budget_range: string | null;
+  scope: string;
+};
+
 export type PublicationDownload = {
   id: string;
   created_at: string;
@@ -124,6 +134,7 @@ export type AdminTable =
   | 'alumni_stories'
   | 'news_posts'
   | 'inquiries'
+  | 'service_requests'
   | 'publication_downloads';
 
 function requireClient() {
@@ -178,6 +189,12 @@ export async function createInquiry(
   row: Omit<Inquiry, 'id' | 'created_at'>,
 ): Promise<Inquiry> {
   return insertRow<Inquiry>('inquiries', row as Record<string, unknown>);
+}
+
+export async function createServiceRequest(
+  row: Omit<ServiceRequest, 'id' | 'created_at'>,
+): Promise<ServiceRequest> {
+  return insertRow<ServiceRequest>('service_requests', row as Record<string, unknown>);
 }
 
 export async function createPublicationDownload(

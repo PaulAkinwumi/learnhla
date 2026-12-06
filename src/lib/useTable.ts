@@ -37,6 +37,7 @@ const COUNT_TABLES: AdminTable[] = [
   'alumni_stories',
   'news_posts',
   'inquiries',
+  'service_requests',
   'publication_downloads',
 ];
 
@@ -49,12 +50,23 @@ export function useCounts() {
   const reload = useCallback(async () => {
     setError(null);
     try {
-      const values = await Promise.all(COUNT_TABLES.map((t) => countRows(t)));
+      const results = await Promise.allSettled(COUNT_TABLES.map((t) => countRows(t)));
       const next = {} as Counts;
-      COUNT_TABLES.forEach((t, i) => {
-        next[t] = values[i];
+      let failed = false;
+      results.forEach((result, i) => {
+        if (result.status === 'fulfilled') {
+          next[COUNT_TABLES[i]] = result.value;
+        } else {
+          next[COUNT_TABLES[i]] = 0;
+          failed = true;
+        }
       });
       setCounts(next);
+      if (failed) {
+        setError(
+          'Some metrics could not be loaded. If a new feature was just added, run the latest supabase/schema.sql in your Supabase project.',
+        );
+      }
     } catch (err) {
       setError(errorMessage(err));
       setCounts(null);

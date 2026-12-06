@@ -30,7 +30,7 @@ const faculty: Person[] = [
     image: `${import.meta.env.BASE_URL}falcuty/chinonyerem.jpg`,
     alt: 'Professional headshot of Dr. Chinonyerem Egekwu',
     bio: [
-      'Dr. Chinonyerem is a Healthcare Quality Improvement expert, Public Health technical advisor and a Manager (programs) with Health Strategy and Delivery Foundation (HSDF) in Nigeria. Chinonyerem has deep experience supporting national and sub-national governments to design and lead interventions that seek to optimize service delivery, improve quality of care, patient satisfaction, and data for decision-making in the public and private health sectors and across diverse health market archetypes in Nigeria. In addition, she supports country teams to improve the prevention and care for Non-Communicable Diseases (NCD) and COVID-19.',
+      'Dr. Chinonyerem is a Healthcare Quality Improvement expert, Public Health technical advisor and a Manager (programmes) with Health Strategy and Delivery Foundation (HSDF) in Nigeria. Chinonyerem has deep experience supporting national and sub-national governments to design and lead interventions that seek to optimise service delivery, improve quality of care, patient satisfaction, and data for decision-making in the public and private health sectors and across diverse health market archetypes in Nigeria. In addition, she supports country teams to improve the prevention and care for Non-Communicable Diseases (NCD) and COVID-19.',
       'Currently, she is a member of the national NCD Technical Working Group (TWG) in Nigeria and was a technical facilitator on the National Coordination for Pandemic Responses Collaborative on the Health Systems Accelerator program with countries across Africa and Asia enrolled on this platform.',
       'Chinonyerem is a fellow and member of the International Society for Quality in Healthcare (ISQua). She has a Master of Science degree in Global Health and Development from the University College London (UCL) and an MBBS degree from the University of Nigeria.',
     ],
@@ -67,7 +67,7 @@ const faculty: Person[] = [
     alt: 'Professional headshot of Dr. Delbar Niroushak',
     bio: [
       'Meet Dr. Delbar Niroushak, a remarkable individual with a diverse range of expertise. With a Ph.D. in Clinical Psychology, she has established herself as a trailblazer in the field. Dr. Niroushak is not only the Co-founder of Seamaticx, the System of Empowerment and Accountability Management Solution, but also a Co-Founder of Coaching for Change Enterprise.',
-      'Her extensive experience is further complemented by her roles as an MCC (Master Certified Coach) in Leadership and Business Coaching, as well as an Agile Enterprise Coach. Driven by a passion for personal and professional development, Dr. Delbar Niroushak is committed to bringing positive change to individuals, organizations, and the world at large through her multifaceted expertise and unwavering dedication.',
+      'Her extensive experience is further complemented by her roles as an MCC (Master Certified Coach) in Leadership and Business Coaching, as well as an Agile Enterprise Coach. Driven by a passion for personal and professional development, Dr. Delbar Niroushak is committed to bringing positive change to individuals, organisations, and the world at large through her multifaceted expertise and unwavering dedication.',
     ],
   },
   {
@@ -94,15 +94,33 @@ const faculty: Person[] = [
     ],
   },
   {
+    role: 'PHD, MANAGEMENT',
+    name: 'Dr. Sade Olufemi-Ayoola',
+    image: `${import.meta.env.BASE_URL}Sade Olufemi-Ayoola.jpeg`,
+    alt: 'Professional headshot of Dr. Sade Olufemi-Ayoola',
+    bio: [
+      'Sade holds a PhD in Management from Pan-Atlantic University, Lagos, Nigeria and is a Certified Marshall Goldsmith Leadership Assessment Practitioner. She has a lifelong interest in all things Leadership and is a keen traveller who loves meeting people and experiencing new cultures.',
+    ],
+  },
+  {
+    role: 'INDUSTRY LEADERSHIP PRACTITIONER',
+    name: 'Dr. Emem Laguda',
+    image: `${import.meta.env.BASE_URL}Emem.jpeg`,
+    alt: 'Professional headshot of Dr. Emem Laguda',
+    bio: [
+      'Dr Laguda has immense industry experience from the banking and hospitality industry, which enriches her teaching of leadership and management particularly in the areas of organisational behaviour, organisational psychology and human resource management.',
+    ],
+  },
+  {
     role: 'EMBA',
     name: 'Mr. Isaac Awua-Boateng',
     image: `${import.meta.env.BASE_URL}falcuty/Mr Isaac.png`,
     alt: 'Professional headshot of Mr. Isaac Awua-Boateng',
     bio: [
-      'Isaac Awua-Boateng, a Chartered Accountant with an EMBA in Project Management and a Bachelor of Commerce, offers two decades of expertise in Corporate Governance, Compliance, Conformance, and Performance. With leadership roles in Banking, Finance and Program Management, Isaac has demonstrated strategic vision and financial acumen.',
+      'Isaac Awua-Boateng, a Chartered Accountant with an EMBA in Project Management and a Bachelor of Commerce, offers two decades of expertise in Corporate Governance, Compliance, Conformance, and Performance. With leadership roles in Banking, Finance and Programme Management, Isaac has demonstrated strategic vision and financial acumen.',
       'As Country Engagement Manager for Ghana with the Health, Strategy & Delivery Foundation, he is involved in developing learning agendas and facilitating knowledge exchange.',
-      'Isaac’s proficiency in project management and stakeholder engagement is evident in his various program management roles. His background in financial institutions highlights expertise in credit administration and business development.',
-      'Focused on growth, efficiency, and talent development, Isaac is poised to guide future healthcare leaders through governance challenges and organizational performance improvement. He brings a unique blend of academic knowledge and practical experience to the Healthcare Leadership Academy faculty.',
+      'Isaac’s proficiency in project management and stakeholder engagement is evident in his various programme management roles. His background in financial institutions highlights expertise in credit administration and business development.',
+      'Focused on growth, efficiency, and talent development, Isaac is poised to guide future healthcare leaders through governance challenges and organisational performance improvement. He brings a unique blend of academic knowledge and practical experience to the Healthcare Leadership Academy faculty.',
     ],
   },
 ];
@@ -127,9 +145,9 @@ const leadership: Person[] = [
     alt: 'Professional headshot of Nneka Mobisson-Etuk',
     bio: [
       'Nneka Mobisson-Etuk is an MD, MBA, MPH, a 2014 World Economic Forum Young Global Leader and Yale Associate World Fellow, and Co-Founder and CEO at mDoc.',
-      'Prior to mDoc, she was Executive Director for the Africa Region at IHI, a leading global health organization focused on healthcare quality improvement, where, through her leadership, IHI dramatically expanded its efforts at building sustainable change in healthcare delivery systems in Africa, the results of which are directly impacting millions of lives in 13 priority countries.',
-      'A pediatrician by training, Nneka was previously Vice President of Community Health and Population Health Management at the Connecticut Hospital Association, where she provided leadership to hospitals in the area of population health management, and devised statewide health initiatives to better address community health and reduce costs. At McKinsey & Company, she worked primarily in the area of strategy development for payers and providers, health care IT, and pharmaceutical companies. At The World Bank, she worked on investing in private health care in resource-poor countries and developing the health care strategy for Africa. She has also worked at Merck and Co., Center for Disease Control (CDC), and Society for Family Health (SFH).',
-      'Nneka earned a bachelor’s in Mechanical Engineering from Massachusetts Institute of Technology (MIT), her Masters in Public Health (MPH) from Emory University Rollins School of Public Health, and her MD and MBA from Yale University and completed her Pediatrics residency at The Children’s Hospital of Philadelphia.',
+      'Prior to mDoc, she was Executive Director for the Africa Region at IHI, a leading global health organisation focused on healthcare quality improvement, where, through her leadership, IHI dramatically expanded its efforts at building sustainable change in healthcare delivery systems in Africa, the results of which are directly impacting millions of lives in 13 priority countries.',
+      'A paediatrician by training, Nneka was previously Vice President of Community Health and Population Health Management at the Connecticut Hospital Association, where she provided leadership to hospitals in the area of population health management, and devised statewide health initiatives to better address community health and reduce costs. At McKinsey & Company, she worked primarily in the area of strategy development for payers and providers, health care IT, and pharmaceutical companies. At The World Bank, she worked on investing in private health care in resource-poor countries and developing the health care strategy for Africa. She has also worked at Merck and Co., Center for Disease Control (CDC), and Society for Family Health (SFH).',
+      'Nneka earned a bachelor’s in Mechanical Engineering from Massachusetts Institute of Technology (MIT), her Masters in Public Health (MPH) from Emory University Rollins School of Public Health, and her MD and MBA from Yale University and completed her Paediatrics residency at The Children’s Hospital of Philadelphia.',
       'She is a member of the African Leadership Network, and sits on several boards and committees.',
     ],
   },
@@ -152,10 +170,10 @@ const leadership: Person[] = [
     image: `${import.meta.env.BASE_URL}Orode Omolara Doherty.jpeg`,
     alt: 'Professional headshot of Orode Omolara Doherty',
     bio: [
-      'Dr. Orode Doherty is a US Board-Certified Pediatrician and Public Health Physician and Medical Director of Ingress Health Partners, where she works on expanding integrated comprehensive primary healthcare employing a continuity of care model incorporating technology and behavior change at community level. She is a co-Founder of the African Children’s Hospitals Foundation, established with the aim of significantly expanding access for sick and injured children in Africa to quality specialty care at designated dedicated Pediatric centers.',
-      'She received Pediatric training at the Lagos University Teaching Hospital and the Children’s Hospital of Pittsburgh where she was an award-winning Pediatric resident and clinician. As pioneer Pediatrician in ICAP, Columbia University, she led teams that established over 100 maternal and newborn care clinics for mothers living with HIV in several states in Nigeria, creating curricula for training health providers and tools for supervision.',
-      'Until recently she was Country Director for Africare Nigeria, where she provided thoughtful leadership around enhancing the capacity of women and their families to improving health and livelihoods through behavior change, education and enhanced access to resources and technology.',
-      'She holds a Master’s in Public Health (Maternal & Child Health) from Harvard University’s School of Public Health. Her 27-year professional career has spanned clinical pediatrics, health and hospitals systems strengthening, community development, establishing livelihoods and the promotion of life skills in youth.',
+      'Dr. Orode Doherty is a US Board-Certified Paediatrician and Public Health Physician and Medical Director of Ingress Health Partners, where she works on expanding integrated comprehensive primary healthcare employing a continuity of care model incorporating technology and behaviour change at community level. She is a co-Founder of the African Children’s Hospitals Foundation, established with the aim of significantly expanding access for sick and injured children in Africa to quality specialty care at designated dedicated Paediatric centres.',
+      'She received Paediatric training at the Lagos University Teaching Hospital and the Children’s Hospital of Pittsburgh where she was an award-winning Paediatric resident and clinician. As pioneer Paediatrician in ICAP, Columbia University, she led teams that established over 100 maternal and newborn care clinics for mothers living with HIV in several states in Nigeria, creating curricula for training health providers and tools for supervision.',
+      'Until recently she was Country Director for Africare Nigeria, where she provided thoughtful leadership around enhancing the capacity of women and their families to improving health and livelihoods through behaviour change, education and enhanced access to resources and technology.',
+      'She holds a Master’s in Public Health (Maternal & Child Health) from Harvard University’s School of Public Health. Her 27-year professional career has spanned clinical paediatrics, health and hospitals systems strengthening, community development, establishing livelihoods and the promotion of life skills in youth.',
       'She and her husband ‘Funso have three children. She is a Fellow of the American Academy of Pediatrics, Associate Fellow of the West African Postgraduate Medical College, Fellow of the African Leadership Initiative West Africa, and a member and moderator of the Aspen Global Leadership Network.',
     ],
   },
@@ -165,7 +183,7 @@ const leadership: Person[] = [
     image: `${import.meta.env.BASE_URL}Dr Yewande.jpeg`,
     alt: 'Professional headshot of Yewande Ogundeji',
     bio: [
-      'Dr. Yewande Ogundeji (PhD) is a health economist, health systems specialist, and international development leader with about 15 years of experience advancing public health and economic development in Africa, Europe, and North America through program leadership, implementation, academic research, and teaching.',
+      'Dr. Yewande Ogundeji (PhD) is a health economist, health systems specialist, and international development leader with about 15 years of experience advancing public health and economic development in Africa, Europe, and North America through programme leadership, implementation, academic research, and teaching.',
       'Dr. Ogundeji leads multi-country teams to design, implement, and evaluate health financing reforms, provider payment models, and quality improvement initiatives in low and high income countries. She also provides advisory, technical assistance, and implementation support to country governments on several initiatives including health systems research, immunization financing, nutrition, and private sector engagement.',
       'She leads academic research across the domains of equitable access to care; improving patient and provider experience; advancing population health through precision public health; and value for money to support fiscal sustainability of health systems—in both local and international contexts.',
       'She has expertise in mixed methods research, evidence synthesis, and knowledge management and learning, and she sits on several technical working groups and scientific committees at the sub-national, national, and international levels, including the WHO PMNCH Economics and Financing expert group. She has authored publications in peer reviewed journals and taught across thematic areas such as financial management, costing, fiscal space analysis, health accounts, allocative efficiency, cost effectiveness analysis, political economy, and health insurance. She developed the first ever typology to categorize performance-based financing schemes in healthcare and a checklist for contributory health insurance design in Nigeria.',
@@ -180,21 +198,21 @@ const leadership: Person[] = [
     bio: [
       'Adedayo is the programme manager at the Healthcare Leadership Academy (HLA).',
       'Prior to joining HLA, he worked at the Commercial Services Department of the US Consulate in Lagos, where he was responsible for market research, providing market intelligence across key sectors of Nigeria’s economy and identifying new opportunities for prospective US investors seeking to enter the Nigerian market.',
-      'He has also worked in the financial sector as a Strategy and Value-Added Services (VAS) personnel, coordinating programs and partnership efforts for EdFin Microfinance Bank, an education-focused financial institution based in Lagos.',
+      'He has also worked in the financial sector as a Strategy and Value-Added Services (VAS) personnel, coordinating programmes and partnership efforts for EdFin Microfinance Bank, an education-focused financial institution based in Lagos.',
       'Adedayo holds an MBA from Africa’s leading Business School, the Lagos Business School, Pan-African University, Lagos from where he was inducted into the Beta Gamma Sigma (BGS) Society, an exclusive global network of top MBAs and business professionals from leading AACSB-accredited business schools across the world. He also attended the IESEG School of Management, Paris as an international MBA fellow in 2022.',
-      'He is a published author of two books and is very passionate about leadership and human capital development. He runs a leadership mentoring program for young adults through a platform known as Dayspring Resource Center in Lagos.',
+      'He is a published author of two books and is very passionate about leadership and human capital development. He runs a leadership mentoring programme for young adults through a platform known as Dayspring Resource Center in Lagos.',
     ],
   },
   {
-    role: 'Technology Officer',
+    role: 'Administrative and DIgital Marketing Officer',
     name: 'Mr. Paul Akinwumi',
     image: `${import.meta.env.BASE_URL}Paul Akinwumi.jpeg`,
     alt: 'Professional headshot of Paul Akinwumi',
     bio: [
-      'Technology and digital-delivery specialist powering our online learning platforms.',
-      'Leads the engineering behind our LMS, cohort analytics, and community tools.',
-      'Prior experience building health-tech products used by thousands of clinicians.',
-      'Focused on making world-class learning accessible from anywhere on the continent.',
+      'Paul is the digital marketing and learning management system administrator at the the Healthcare Leadership Academy (HLA).',
+      'Paul is responsible for the day-to-day management and maintenance of the learning platform, ensuring a seamless and effective learning experience for all healthcare professionals. This includes course creation and delivery, student enrolment and tracking, managing user accounts, and providing technical support.',
+      'His extensive experience in website development and management has equipped him with the skills and knowledge to effectively manage the learning platform and support the academic goals of HLA.',
+      'Paul collaborates with faculty and staff to optimise course content, implement innovative learning tools, and ensure the platform aligns with HLA’s mission of advancing healthcare leadership.',
     ],
   },
 ];
@@ -299,21 +317,20 @@ export default function AboutPage() {
       <section className="relative h-[819px] min-h-[600px] flex items-center justify-center pt-10">
         <div className="absolute inset-0 w-full h-full bg-primary-container overflow-hidden">
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay"
+            className="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay"
             style={{
-              backgroundImage:
-                "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCB2X40u9XuHtFKqSNaPmr31ZabLJe8jcZnUlvxlFIA0WpaSb83bPcN1gI-hOTMcsjt9Ehhq50Gx_3mOAmppE8dMcfoMu-D8NnBLZUivKJftL90QAwck_NUU1GCZfNzEVDVDzmB9sP_-XYWUbcDsfs7OUQAQfQrgUgUG5Ie6TyVnYccLp-TQdv7mx9a09NhpFFMUVb76wiDdbw86tdeD7yuuRS5wHwudH9pjzMls5dcZbXmU_n4TQCf-A')",
+              backgroundImage: `url('${import.meta.env.BASE_URL}about-us-hero.png')`,
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary-container via-primary-container/80 to-transparent" />
         </div>
         <div className="relative z-10 px-margin-mobile md:px-margin-desktop text-center text-on-primary">
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6">
-            Empowering the Leaders of Africa's Healthcare Future
+            Transforming Healthcare Delivery Across Africa
           </h1>
           <p className="font-body-lg text-body-lg max-w-3xl mx-auto text-on-primary mb-10">
-            Bridging the critical gap between clinical excellence and strategic leadership to build resilient,
-            high-performing health systems across the continent.
+            We're developing the next generation of healthcare leaders in Africa who excel in governance and the
+            provision of quality services
           </p>
         </div>
       </section>
@@ -338,7 +355,7 @@ export default function AboutPage() {
               </p>
               <p>
                 Ultimately, our aim is to develop a cohort of healthcare leaders in both the public and private sector
-                who will positively transform their respective organizations and communities to improve health outcomes
+                who will positively transform their respective organisations and communities to improve health outcomes
                 and wellbeing.
               </p>
             </div>
@@ -489,9 +506,6 @@ export default function AboutPage() {
             >
               Explore Courses
             </Link>
-            <button className="bg-transparent border border-on-primary text-on-primary px-8 py-4 rounded font-label-bold text-label-bold hover:bg-on-primary/10 transition-colors duration-200">
-              Careers at HLA
-            </button>
           </div>
         </div>
       </section>

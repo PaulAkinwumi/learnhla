@@ -117,7 +117,7 @@ export default function AdminInquiries() {
         <MetricCard label="Total inquiries" value={rows.length} icon={<MessagesSquare size={18} />} hint="Contact form submissions" />
         <MetricCard label="Added this month" value={metrics.thisMonth} icon={<CalendarDays size={18} />} hint="Received in the current month" />
         <MetricCard label="Inquiry types" value={metrics.types} icon={<Layers size={18} />} hint="Distinct subject areas" />
-        <MetricCard label="Organizations" value={metrics.organizations} icon={<Building2 size={18} />} hint="Distinct institutions" />
+        <MetricCard label="Organisations" value={metrics.organizations} icon={<Building2 size={18} />} hint="Distinct institutions" />
       </MetricsGrid>
 
       <div className="relative max-w-md">

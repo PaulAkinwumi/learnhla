@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Building2, CheckCircle2, Phone } from 'lucide-react';
+import { ArrowRight, Building2, CheckCircle2 } from 'lucide-react';
 import { createInquiry } from '@/lib/api';
 import { errorMessage } from '@/lib/supabase';
 
@@ -63,7 +63,7 @@ export default function ContactPage() {
         </div>
         <div className="hidden md:block relative h-64 w-full rounded-lg overflow-hidden border border-outline-variant">
           <img
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTpm_-YX9GLGRiafxGkTRRcK4UI92yipISJzL15dkXIjwolA-lwRW_oUdTMKtTnhdwP6N07hX8hERkLiS7_57SEw6PgokPtUfnS3TgCjHqNZL7bVH015P3p3g3BE3qpaoBgfV2Jpq69bUFB3ScPP5AQaxgpBEflv4r0dV28AC0rBoIKOGGJOAeovPpfVElQG2zmVO04AK0Kwbs_8lWfPpTNTdT-Jj5-dUubNVYCTvHCavTi14pjoPiyg"
+            src={`${import.meta.env.BASE_URL}Training photo1.jpeg`}
             alt="A modern medical administration office in Africa"
             className="object-cover w-full h-full"
           />
@@ -76,7 +76,7 @@ export default function ContactPage() {
         <div className="lg:col-span-8">
           <div className="bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant rounded-xl p-8 md:p-12 shadow-sm h-full">
             <h2 className="font-headline-md text-headline-md text-primary mb-8 border-b border-outline-variant pb-4">
-              Inquiry Routing
+              Contact Us
             </h2>
             {submitted && (
               <div className="mb-8 flex items-start gap-3 border border-emerald-300 bg-emerald-50 text-emerald-900 rounded-lg px-4 py-3">
@@ -129,19 +129,17 @@ export default function ContactPage() {
                     name="name"
                     type="text"
                     required
-                    placeholder="Dr. Jane Doe"
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                   />
                 </div>
                 <div>
                   <label className="block font-label-bold text-label-bold text-primary mb-2" htmlFor="organization">
-                    Organization / Institution
+                    Organisation / Institution
                   </label>
                   <input
                     id="organization"
                     name="organization"
                     type="text"
-                    placeholder="General Hospital"
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                   />
                 </div>
@@ -156,7 +154,6 @@ export default function ContactPage() {
                   name="email"
                   type="email"
                   required
-                  placeholder="director@institution.org"
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                 />
               </div>
@@ -170,7 +167,6 @@ export default function ContactPage() {
                   name="subject"
                   type="text"
                   required
-                  placeholder="Partnership Proposal for Q3"
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
                 />
               </div>
@@ -184,7 +180,6 @@ export default function ContactPage() {
                   name="message"
                   rows={5}
                   required
-                  placeholder="Detail your inquiry here..."
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
                 />
               </div>
@@ -214,46 +209,38 @@ export default function ContactPage() {
           <div className="bg-surface-container rounded-xl p-8 border border-outline-variant flex-grow">
             <h3 className="font-headline-sm text-headline-sm text-primary mb-6 flex items-center">
               <Building2 size={24} className="mr-2" />
-              Our Hubs
+              Our Office
             </h3>
             <div className="space-y-6">
               <div className="border-l-4 border-secondary pl-4">
-                <h4 className="font-label-bold text-label-bold text-secondary uppercase mb-1">Headquarters</h4>
-                <p className="font-body-md text-body-md text-on-surface font-semibold">Lagos, Nigeria</p>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                  12 Healthcare Avenue,
-                  <br />
-                  Victoria Island, Lagos
+                <h4 className="font-label-bold text-label-bold text-secondary uppercase mb-1">Address</h4>
+                <p className="font-body-md text-body-md text-on-surface font-semibold">
+                  22 Okotie-Eboh Close, Off Awolowo Road, Lagos
                 </p>
+              </div>
+              <div className="border-l-4 border-surface-tint pl-4">
+                <h4 className="font-label-bold text-label-bold text-surface-tint uppercase mb-1">Email</h4>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">For Enquiries:</p>
                 <a
-                  href="mailto:hq@hlaafrica.org"
-                  className="font-body-sm text-body-sm text-secondary mt-2 inline-block"
+                  href="mailto:info@hlaafrica.org"
+                  className="font-body-md text-body-md text-secondary mt-1 inline-block font-semibold"
                 >
-                  hq@hlaafrica.org
+                  info@hlaafrica.org
+                </a>
+              </div>
+              <div className="border-l-4 border-secondary pl-4">
+                <h4 className="font-label-bold text-label-bold text-secondary uppercase mb-1">Phone Number</h4>
+                <a href="tel:+2349098632723" className="block font-body-md text-body-md text-on-surface mt-1">
+                  +234 (0) 9098632723
+                </a>
+                <a href="tel:+2349098632721" className="block font-body-md text-body-md text-on-surface mt-1">
+                  +234 (0) 9098632721
                 </a>
               </div>
               <div className="border-l-4 border-surface-tint pl-4">
-                <h4 className="font-label-bold text-label-bold text-surface-tint uppercase mb-1">Regional Office</h4>
-                <p className="font-body-md text-body-md text-on-surface font-semibold">Nairobi, Kenya</p>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                  45 Clinical Heights,
-                  <br />
-                  Westlands, Nairobi
-                </p>
-                <a
-                  href="mailto:ea@hlaafrica.org"
-                  className="font-body-sm text-body-sm text-surface-tint mt-2 inline-block"
-                >
-                  ea@hlaafrica.org
-                </a>
+                <h4 className="font-label-bold text-label-bold text-surface-tint uppercase mb-1">Operating Hours</h4>
+                <p className="font-body-md text-body-md text-on-surface mt-1">Monday to Friday, 9am-5pm</p>
               </div>
-            </div>
-            <div className="mt-8 pt-6 border-t border-outline-variant">
-              <p className="font-label-bold text-label-bold text-on-surface-variant mb-2 uppercase">General Support</p>
-              <p className="font-body-md text-body-md text-primary font-semibold flex items-center">
-                <Phone size={18} className="mr-2" />
-                +234 (0) 1 234 5678
-              </p>
             </div>
           </div>
 

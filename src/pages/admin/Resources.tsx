@@ -405,7 +405,7 @@ function AlumniTab() {
       {loading ? (
         <LoadingRows label="Loading stories…" />
       ) : rows.length === 0 ? (
-        <EmptyState title="No alumni stories yet" message="Publish alumni profiles and their journeys after the program." />
+        <EmptyState title="No alumni stories yet" message="Publish alumni profiles and their journeys after the programme." />
       ) : filtered.length === 0 ? (
         <EmptyState title="No matching stories" message="No alumni story matches your search." />
       ) : (
