@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Rocket, Eye, ArrowRight, X } from 'lucide-react';
+import { Rocket, Eye, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 type Person = {
@@ -209,10 +209,10 @@ const leadership: Person[] = [
     image: `${import.meta.env.BASE_URL}Paul Akinwumi.jpeg`,
     alt: 'Professional headshot of Paul Akinwumi',
     bio: [
-      'Paul is the digital marketing and learning management system administrator at the the Healthcare Leadership Academy (HLA).',
-      'Paul is responsible for the day-to-day management and maintenance of the learning platform, ensuring a seamless and effective learning experience for all healthcare professionals. This includes course creation and delivery, student enrolment and tracking, managing user accounts, and providing technical support.',
-      'His extensive experience in website development and management has equipped him with the skills and knowledge to effectively manage the learning platform and support the academic goals of HLA.',
-      'Paul collaborates with faculty and staff to optimise course content, implement innovative learning tools, and ensure the platform aligns with HLA’s mission of advancing healthcare leadership.',
+      'Paul Oluwatosin Akinwumi is a product management and digital innovation professional with over five years of experience.',
+      "He serves as an Administrative and Digital Marketing Officer at Healthcare Leadership Africa (HLA Africa), where he contributes to the organisation's digital communications, audience engagement and programme administration. His work includes managing digital marketing and content initiatives, coordinating online programmes and webinars, working with facilitators, supporting institutional partnerships, and transforming HLA's learning management system to improve user experience, participant support and programme delivery.",
+      'His wider professional experience spans product strategy, user experience design, digital platform development and management, data analytics and AI-enabled systems. He has contributed to the design, development and growth of technology platforms and data infrastructure, translating organisational needs into practical, user-centred solutions.',
+      'He holds a Bachelor of Science in Health Science from the University of the People, California, USA, and has professional certifications in Agile Scrum, content marketing and data protection. His professional interests include digital innovation and transformation, artificial intelligence, and the application of data and technology to strengthen institutions and expand access to quality professional development.',
     ],
   },
 ];
@@ -392,7 +392,7 @@ export default function AboutPage() {
       </section>
 
       {/* World-Class Faculty */}
-      <section className="px-margin-mobile md:px-margin-desktop">
+      <section id="faculty" className="px-margin-mobile md:px-margin-desktop scroll-mt-28">
         <div className="text-center mb-16">
           <h2 className="font-headline-md text-headline-md text-on-background mb-4">World-Class Faculty</h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
@@ -416,9 +416,9 @@ export default function AboutPage() {
               <h4 className="font-headline-sm text-headline-sm text-on-background mb-2 text-xl">{member.name}</h4>
               <button
                 onClick={() => setSelected(member)}
-                className="font-label-bold text-label-bold text-secondary flex items-center gap-1 hover:gap-2 transition-all"
+                className="inline-flex font-label-bold text-label-bold text-primary px-4 py-2 border border-primary rounded hover:bg-primary/5 transition-colors duration-200"
               >
-                Read Bio <ArrowRight size={16} />
+                Read Bio
               </button>
             </div>
           ))}
@@ -449,9 +449,9 @@ export default function AboutPage() {
               <h4 className="font-headline-sm text-headline-sm text-on-background mb-2 text-xl">{member.name}</h4>
               <button
                 onClick={() => setSelected(member)}
-                className="font-label-bold text-label-bold text-secondary flex items-center gap-1 hover:gap-2 transition-all"
+                className="inline-flex font-label-bold text-label-bold text-primary px-4 py-2 border border-primary rounded hover:bg-primary/5 transition-colors duration-200"
               >
-                Read Bio <ArrowRight size={16} />
+                Read Bio
               </button>
             </div>
           ))}
@@ -481,10 +481,13 @@ export default function AboutPage() {
 
       {/* Impact at a Glance */}
       <section className="px-margin-mobile md:px-margin-desktop">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {stats.map((stat) => (
-            <div key={stat.label} className="py-8 md:py-0">
-              <div className="font-display-lg text-display-lg text-primary-container mb-2">{stat.value}</div>
+            <div
+              key={stat.label}
+              className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 text-center shadow-sm"
+            >
+              <div className="font-display-lg text-display-lg text-primary mb-2">{stat.value}</div>
               <div className="font-label-bold text-label-bold text-secondary uppercase tracking-widest">{stat.label}</div>
             </div>
           ))}

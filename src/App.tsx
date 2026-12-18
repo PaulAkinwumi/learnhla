@@ -19,6 +19,11 @@ import WebinarsPage from '@/pages/Webinars';
 import PublicationsPage from '@/pages/Publications';
 import AboutPage from '@/pages/About';
 import InsightsPage from '@/pages/Insights';
+import {
+  InsightArticlePage,
+  AlumniStoryPage,
+  NewsArticlePage,
+} from '@/pages/ArticleDetail';
 import ContactPage from '@/pages/Contact';
 import ResourcesPage from '@/pages/Resources';
 import PrivacyPage from '@/pages/Privacy';
@@ -37,8 +42,11 @@ function App() {
           <Route path="/webinars" element={<WebinarsPage />} />
           <Route path="/publications" element={<PublicationsPage />} />
           <Route path="/insights" element={<InsightsPage />} />
+          <Route path="/insights/:id" element={<InsightArticlePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/resources/alumni/:id" element={<AlumniStoryPage />} />
+          <Route path="/resources/news/:id" element={<NewsArticlePage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
         </Route>
         <Route

@@ -35,7 +35,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-primary-container/95 via-primary-container/55 to-primary-container/10" />
         <div className="absolute inset-0 flex items-end">
           <div className="w-full px-6 pb-6 pt-16 bg-gradient-to-t from-primary-container/90 via-primary-container/60 to-transparent">
-            <div className="inline-flex flex-col rounded-lg bg-primary-container/60 backdrop-blur-md border border-white/20 px-4 py-3">
+            <div className="inline-flex flex-col rounded-lg bg-primary/85 backdrop-blur-md border border-white/30 px-4 py-3">
               <span className="inline-block bg-white/20 backdrop-blur-md px-3 py-1 rounded font-label-bold text-label-bold text-white mb-2 border border-white/30 w-max">
                 LATEST COHORT
               </span>

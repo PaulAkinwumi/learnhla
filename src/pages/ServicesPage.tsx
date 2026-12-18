@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import {
-  ArrowRight,
   BarChart3,
   CheckCircle,
   FileText,
   GraduationCap,
   Loader2,
   Network,
-  Send,
 } from 'lucide-react';
 import { createServiceRequest } from '@/lib/api';
 
@@ -104,10 +102,9 @@ export default function ServicesPage() {
           <div className="pt-4 flex flex-wrap gap-4">
             <a
               href="#intake-form"
-              className="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-3 rounded inline-flex items-center gap-2"
+              className="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded inline-flex items-center justify-center"
             >
               Request a Consultation
-              <ArrowRight size={16} />
             </a>
           </div>
         </div>
@@ -286,10 +283,7 @@ export default function ServicesPage() {
                     <Loader2 size={18} className="animate-spin" />
                   </>
                 ) : (
-                  <>
-                    Submit Inquiry Request
-                    <Send size={18} />
-                  </>
+                  'Submit Inquiry Request'
                 )}
               </button>
             </form>

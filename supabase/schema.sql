@@ -62,6 +62,8 @@ create table if not exists public.insights (
   content text not null default ''
 );
 
+alter table public.insights add column if not exists image_url text;
+
 -- ---------- Resources: Image Album ----------
 create table if not exists public.gallery_images (
   id uuid primary key default gen_random_uuid(),

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Building2, CheckCircle2 } from 'lucide-react';
+import { Building2, CheckCircle2 } from 'lucide-react';
 import { createInquiry } from '@/lib/api';
 import { errorMessage } from '@/lib/supabase';
 
@@ -196,7 +196,6 @@ export default function ContactPage() {
                   className="inline-flex items-center justify-center font-label-bold text-label-bold text-on-primary bg-primary px-8 py-4 rounded hover:bg-primary-container transition-colors w-full md:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {submitting ? 'Submitting…' : 'Submit Inquiry'}
-                  <ArrowRight size={18} className="ml-2" />
                 </button>
               </div>
             </form>
@@ -211,15 +210,15 @@ export default function ContactPage() {
               <Building2 size={24} className="mr-2" />
               Our Office
             </h3>
-            <div className="space-y-6">
-              <div className="border-l-4 border-secondary pl-4">
+            <div className="space-y-4">
+              <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4">
                 <h4 className="font-label-bold text-label-bold text-secondary uppercase mb-1">Address</h4>
                 <p className="font-body-md text-body-md text-on-surface font-semibold">
                   22 Okotie-Eboh Close, Off Awolowo Road, Lagos
                 </p>
               </div>
-              <div className="border-l-4 border-surface-tint pl-4">
-                <h4 className="font-label-bold text-label-bold text-surface-tint uppercase mb-1">Email</h4>
+              <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4">
+                <h4 className="font-label-bold text-label-bold text-secondary uppercase mb-1">Email</h4>
                 <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">For Enquiries:</p>
                 <a
                   href="mailto:info@hlaafrica.org"
@@ -228,7 +227,7 @@ export default function ContactPage() {
                   info@hlaafrica.org
                 </a>
               </div>
-              <div className="border-l-4 border-secondary pl-4">
+              <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4">
                 <h4 className="font-label-bold text-label-bold text-secondary uppercase mb-1">Phone Number</h4>
                 <a href="tel:+2349098632723" className="block font-body-md text-body-md text-on-surface mt-1">
                   +234 (0) 9098632723
@@ -237,8 +236,8 @@ export default function ContactPage() {
                   +234 (0) 9098632721
                 </a>
               </div>
-              <div className="border-l-4 border-surface-tint pl-4">
-                <h4 className="font-label-bold text-label-bold text-surface-tint uppercase mb-1">Operating Hours</h4>
+              <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4">
+                <h4 className="font-label-bold text-label-bold text-secondary uppercase mb-1">Operating Hours</h4>
                 <p className="font-body-md text-body-md text-on-surface mt-1">Monday to Friday, 9am-5pm</p>
               </div>
             </div>

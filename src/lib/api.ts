@@ -53,6 +53,7 @@ export type Insight = {
   excerpt: string;
   author: string;
   content: string;
+  image_url: string | null;
 };
 
 export type GalleryImage = {
@@ -150,6 +151,13 @@ export async function listRows<T>(table: AdminTable): Promise<T[]> {
     .order('created_at', { ascending: false });
   if (error) throw error;
   return (data ?? []) as T[];
+}
+
+export async function getRow<T>(table: AdminTable, id: string): Promise<T | null> {
+  const client = requireClient();
+  const { data, error } = await client.from(table).select('*').eq('id', id).maybeSingle();
+  if (error) throw error;
+  return (data as T | null) ?? null;
 }
 
 export async function countRows(table: AdminTable): Promise<number> {

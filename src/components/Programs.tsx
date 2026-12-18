@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const programs = [
   {
@@ -95,10 +94,10 @@ export default function Programs() {
           </p>
         </div>
         <Link
-          className="hidden md:flex items-center gap-2 font-label-bold text-label-bold text-primary whitespace-nowrap"
+          className="hidden md:inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded whitespace-nowrap hover:bg-primary/5 transition-colors"
           to="/courses"
         >
-          View All Programmes <ArrowUpRight size={16} />
+          View All Programmes
         </Link>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
@@ -129,9 +128,10 @@ export default function Programs() {
               <h3 className="font-headline-sm text-headline-sm text-on-background mb-4 flex-grow">
                 {p.title}
               </h3>
-              <div className="flex items-center justify-between pt-4 border-t border-surface-container-highest mt-auto">
-                <span className="font-label-bold text-label-bold text-primary">Browse Courses</span>
-                <ArrowRight size={18} className="text-primary group-hover:translate-x-1 transition-transform" />
+              <div className="pt-4 border-t border-surface-container-highest mt-auto">
+                <span className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary bg-primary/10 px-5 py-2.5 rounded">
+                  Browse Courses
+                </span>
               </div>
             </div>
           </Link>

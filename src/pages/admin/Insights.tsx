@@ -1,13 +1,14 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { CalendarDays, Layers, Lightbulb, Plus, UserRound } from 'lucide-react';
 import { useTable } from '@/lib/useTable';
-import { deleteRow, insertRow, updateRow, type Insight } from '@/lib/api';
+import { deleteRow, insertRow, updateRow, uploadImage, type Insight } from '@/lib/api';
 import {
   ConfirmDialog,
   DeleteButton,
   EmptyState,
   ErrorBanner,
   Field,
+  ImageUpload,
   LoadingRows,
   MetricCard,
   MetricsGrid,
@@ -29,9 +30,11 @@ type FormState = {
   excerpt: string;
   author: string;
   content: string;
+  image_url: string;
+  file: File | null;
 };
 
-const emptyForm: FormState = { id: null, categories: [], title: '', excerpt: '', author: '', content: '' };
+const emptyForm: FormState = { id: null, categories: [], title: '', excerpt: '', author: '', content: '', image_url: '', file: null };
 
 export default function AdminInsights() {
   const { rows, loading, error, reload } = useTable<Insight>('insights');
@@ -70,14 +73,16 @@ export default function AdminInsights() {
     if (!form) return;
     setSaving(true);
     setFormError(null);
-    const payload = {
-      categories: form.categories,
-      title: form.title.trim(),
-      excerpt: form.excerpt.trim(),
-      author: form.author.trim(),
-      content: form.content,
-    };
     try {
+      const image_url = form.file ? await uploadImage(form.file, 'insights') : form.image_url;
+      const payload = {
+        categories: form.categories,
+        title: form.title.trim(),
+        excerpt: form.excerpt.trim(),
+        author: form.author.trim(),
+        content: form.content,
+        image_url: image_url || null,
+      };
       if (form.id) {
         await updateRow<Insight>('insights', form.id, payload);
       } else {
@@ -172,7 +177,16 @@ export default function AdminInsights() {
                     type="button"
                     className="p-2 rounded text-outline hover:text-secondary hover:bg-secondary/10 transition-colors"
                     onClick={() => {
-                      setForm({ id: row.id, categories: row.categories, title: row.title, excerpt: row.excerpt, author: row.author, content: row.content });
+                      setForm({
+                        id: row.id,
+                        categories: row.categories,
+                        title: row.title,
+                        excerpt: row.excerpt,
+                        author: row.author,
+                        content: row.content,
+                        image_url: row.image_url ?? '',
+                        file: null,
+                      });
                       setFormError(null);
                     }}
                   >
@@ -223,6 +237,14 @@ export default function AdminInsights() {
                 rows={3}
                 placeholder="Exploring the rapid acceleration of digital health technologies and their impact on healthcare delivery across the continent."
                 className={`${inputCls} resize-y`}
+              />
+            </Field>
+            <Field label="Cover image" hint="This image appears on the public Insights page.">
+              <ImageUpload
+                file={form.file}
+                src={form.image_url}
+                onChange={(file) => setForm({ ...form, file, image_url: file ? form.image_url : '' })}
+                hint="Upload a cover image for this insight."
               />
             </Field>
             <Field label="Content" required hint="Use the toolbar to format headings, lists and links.">

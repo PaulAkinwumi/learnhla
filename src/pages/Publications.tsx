@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Download, ChevronLeft, ChevronRight, Bell, FileText } from 'lucide-react';
+import { Search, Download, FileText, X } from 'lucide-react';
 import { listRows, type Publication as PublicationRecord } from '@/lib/api';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import PublicationDownloadForm from '@/components/PublicationDownloadForm';
@@ -18,11 +18,20 @@ type PublicationCard = {
 
 type DownloadTarget = { title: string; fileUrl: string | null };
 
+type PublicationDetail = {
+  categories: string[];
+  title: string;
+  date: string;
+  description: string;
+  fileUrl: string | null;
+};
+
 export default function PublicationsPage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [dbRows, setDbRows] = useState<PublicationRecord[]>([]);
   const [downloadTarget, setDownloadTarget] = useState<DownloadTarget | null>(null);
+  const [detail, setDetail] = useState<PublicationDetail | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -38,6 +47,20 @@ export default function PublicationsPage() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (!detail) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDetail(null);
+    };
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [detail]);
 
   const library = useMemo<PublicationCard[]>(
     () =>
@@ -68,6 +91,8 @@ export default function PublicationsPage() {
       image: null as string | null,
       alt: row.title,
       fileUrl: row.file_url,
+      categories: row.categories,
+      date: row.pub_date || 'Undated',
     };
   }, [dbRows]);
 
@@ -90,12 +115,19 @@ export default function PublicationsPage() {
     });
   }, [publications, activeCategory, search]);
 
+  const openDetail = (item: { categories: string[]; title: string; date: string; description: string; fileUrl: string | null }) => {
+    setDetail(item);
+  };
+
+  const startDownload = (title: string, fileUrl: string | null) => {
+    setDetail(null);
+    setDownloadTarget({ title, fileUrl });
+  };
+
   return (
     <div className="flex-grow flex flex-col">
-      {/* Hero Section */}
       <section className="w-full px-margin-mobile md:px-margin-desktop py-[80px] md:py-[120px] bg-surface flex flex-col items-center text-center">
         <div className="flex flex-col items-center">
-          <span className="font-label-bold text-label-bold text-secondary uppercase tracking-wider mb-4">Library</span>
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-6 max-w-4xl text-balance">
             Research, Publications &amp; Policy Briefs
           </h1>
@@ -106,7 +138,6 @@ export default function PublicationsPage() {
         </div>
       </section>
 
-      {/* Filter/Search Bar */}
       <section className="w-full px-margin-mobile md:px-margin-desktop -mt-8 relative z-10">
         <div>
           <div className="bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant rounded-xl shadow-sm p-4 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -125,10 +156,10 @@ export default function PublicationsPage() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-full font-label-bold text-label-bold whitespace-nowrap ${
+                  className={`px-4 py-2 rounded font-label-bold text-label-bold whitespace-nowrap border transition-colors ${
                     activeCategory === cat
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-surface-container-low text-on-surface-variant border border-outline-variant'
+                      ? 'bg-primary text-on-primary border-primary'
+                      : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-secondary hover:text-secondary'
                   }`}
                 >
                   {cat}
@@ -139,7 +170,6 @@ export default function PublicationsPage() {
         </div>
       </section>
 
-      {/* Featured Publication */}
       {featured && (
         <section className="w-full px-margin-mobile md:px-margin-desktop py-[80px]">
           <div>
@@ -159,7 +189,7 @@ export default function PublicationsPage() {
                 )}
               </div>
               <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-primary-container text-on-primary-container">
-                <span className="inline-block px-3 py-1 bg-surface-tint/20 text-on-primary rounded-full font-label-bold text-label-bold w-max mb-6">
+                <span className="inline-block px-3 py-1 bg-surface-tint/20 text-on-primary rounded font-label-bold text-label-bold w-max mb-6">
                   {featured.tag}
                 </span>
                 <h2 className="font-headline-md text-headline-md text-on-primary font-bold mb-4">
@@ -168,13 +198,20 @@ export default function PublicationsPage() {
                 <p className="font-body-md text-body-md text-on-primary mb-8">
                   {featured.description}
                 </p>
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center flex-wrap gap-4">
                   <button
-                    onClick={() => setDownloadTarget({ title: featured.title, fileUrl: featured.fileUrl })}
-                    className="flex items-center space-x-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:opacity-90 transition-opacity"
+                    onClick={() =>
+                      openDetail({
+                        categories: featured.categories,
+                        title: featured.title,
+                        date: featured.date,
+                        description: featured.description,
+                        fileUrl: featured.fileUrl,
+                      })
+                    }
+                    className="inline-flex items-center justify-center bg-primary text-on-primary px-6 py-3 rounded font-label-bold text-label-bold hover:opacity-90 transition-opacity"
                   >
-                    <Download size={20} />
-                    <span>Download Report</span>
+                    View Publication
                   </button>
                   <span className="font-body-sm text-body-sm text-on-primary">{featured.size}</span>
                 </div>
@@ -184,7 +221,6 @@ export default function PublicationsPage() {
         </section>
       )}
 
-      {/* Document Library Grid */}
       <section className="w-full px-margin-mobile md:px-margin-desktop py-[40px] pb-[120px]">
         <div>
           <div className="flex justify-between items-end mb-8">
@@ -223,8 +259,8 @@ export default function PublicationsPage() {
                       </div>
                     )}
                   </div>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex items-center space-x-2 mb-3">
+                  <div className="p-6 flex flex-col flex-grow text-left">
+                    <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mb-3">
                       {pub.tags.map((tag, i) => (
                         <span key={tag} className="flex items-center gap-2">
                           {i > 0 && <span className="font-label-bold text-label-bold text-outline-variant">•</span>}
@@ -232,23 +268,30 @@ export default function PublicationsPage() {
                         </span>
                       ))}
                     </div>
-                    <h4 className="font-headline-sm text-headline-sm text-on-background mb-3 leading-tight line-clamp-2">
+                    <h4 className="font-headline-sm text-base text-on-background mb-3 leading-tight line-clamp-2">
                       {pub.title}
                     </h4>
                     <p className="font-body-sm text-body-sm text-on-surface-variant mb-6 line-clamp-3 flex-grow">
                       {pub.description}
                     </p>
-                    <div className="pt-4 border-t border-surface-variant flex items-center justify-between mt-auto">
+                    <div className="pt-4 border-t border-surface-variant flex items-center justify-between gap-4 mt-auto">
                       <div className="flex flex-col">
                         <span className="font-label-bold text-label-bold text-outline">{pub.date}</span>
                         <span className="font-body-sm text-body-sm text-on-surface-variant">{pub.size}</span>
                       </div>
                       <button
-                        aria-label={`Download ${pub.title}`}
-                        onClick={() => setDownloadTarget({ title: pub.title, fileUrl: pub.fileUrl })}
-                        className="text-primary p-2 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors"
+                        onClick={() =>
+                          openDetail({
+                            categories: pub.tags,
+                            title: pub.title,
+                            date: pub.date,
+                            description: pub.description,
+                            fileUrl: pub.fileUrl,
+                          })
+                        }
+                        className="inline-flex items-center justify-center px-4 py-2 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded hover:bg-secondary hover:text-on-primary transition-colors duration-200 shrink-0"
                       >
-                        <Download size={20} />
+                        View Details
                       </button>
                     </div>
                   </div>
@@ -257,10 +300,9 @@ export default function PublicationsPage() {
             )}
           </div>
 
-          {/* Pagination */}
-          <div className="mt-12 flex justify-center items-center gap-2">
-            <button className="p-2 border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant transition-colors disabled:opacity-50">
-              <ChevronLeft size={20} />
+          <div className="mt-12 flex justify-center items-center gap-2 flex-wrap">
+            <button className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-variant transition-colors disabled:opacity-50">
+              Previous
             </button>
             <button className="w-10 h-10 border border-primary bg-primary/10 text-primary font-label-bold text-label-bold rounded flex items-center justify-center">
               1
@@ -275,42 +317,73 @@ export default function PublicationsPage() {
             <button className="w-10 h-10 border border-outline-variant hover:bg-surface-variant text-on-surface-variant font-label-bold text-label-bold rounded flex items-center justify-center transition-colors">
               8
             </button>
-            <button className="p-2 border border-outline-variant rounded hover:bg-surface-variant text-on-surface-variant transition-colors">
-              <ChevronRight size={20} />
+            <button className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-variant transition-colors">
+              Next
             </button>
           </div>
         </div>
       </section>
 
-      {/* Stay Updated / Lead Capture */}
-      <section className="w-full bg-surface-container-low border-t border-outline-variant py-[80px] px-margin-mobile md:px-margin-desktop">
-        <div className="max-w-3xl mx-auto text-center">
-          <Bell size={48} className="text-display-lg text-secondary mx-auto mb-4" fill="currentColor" />
-          <h3 className="font-headline-md text-headline-md text-on-background mb-4">Stay Updated</h3>
-          <p className="font-body-md text-body-md text-on-surface-variant mb-8">
-            Subscribe to receive alerts when new policy briefs, research papers, or annual reports are published to our
-            library.
-          </p>
-          <form
-            className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto"
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <input
-              type="email"
-              required
-              placeholder="Enter your professional email address"
-              className="flex-1 px-4 py-3 border border-outline-variant rounded-lg bg-surface-container-lowest focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary font-body-md"
-            />
-            <button
-              type="submit"
-              className="bg-primary text-on-primary px-8 py-3 rounded-lg font-label-bold text-label-bold hover:bg-primary-container transition-colors whitespace-nowrap"
-            >
-              Subscribe
-            </button>
-          </form>
-          <p className="font-body-sm text-body-sm text-outline mt-4">We respect your privacy. Unsubscribe at any time.</p>
+      {detail && (
+        <div className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          <div className="fixed inset-0 bg-on-surface/60 backdrop-blur-sm" onClick={() => setDetail(null)} />
+          <div className="relative w-full max-w-2xl bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_-20px_60px_rgba(25,28,30,0.35)] my-6">
+            <div className="h-1.5 w-full bg-secondary rounded-t-xl" />
+            <div className="flex items-start justify-between gap-4 px-6 md:px-8 pt-5 pb-4 border-b border-outline-variant">
+              <div>
+                <p className="font-label-bold text-label-bold text-outline uppercase tracking-wider">Publication Details</p>
+                <h2 className="font-headline-sm text-headline-sm text-on-background mt-1">{detail.title}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDetail(null)}
+                aria-label="Close dialog"
+                className="w-9 h-9 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200 shrink-0"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="px-6 md:px-8 py-6 space-y-5">
+              <div>
+                <p className="font-label-bold text-label-bold text-outline uppercase tracking-wider mb-2">Categories</p>
+                <div className="flex flex-wrap gap-2">
+                  {detail.categories.length > 0 ? (
+                    detail.categories.map((cat) => (
+                      <span key={cat} className="inline-flex items-center px-3 py-1 rounded border border-outline-variant bg-surface-container-low font-label-bold text-label-bold text-secondary">
+                        #{cat}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="font-body-sm text-body-sm text-on-surface-variant">Uncategorized</span>
+                  )}
+                </div>
+              </div>
+              <div>
+                <p className="font-label-bold text-label-bold text-outline uppercase tracking-wider mb-1">Title</p>
+                <p className="font-body-md text-body-md text-on-background">{detail.title}</p>
+              </div>
+              <div>
+                <p className="font-label-bold text-label-bold text-outline uppercase tracking-wider mb-1">Date</p>
+                <p className="font-body-md text-body-md text-on-background">{detail.date}</p>
+              </div>
+              <div>
+                <p className="font-label-bold text-label-bold text-outline uppercase tracking-wider mb-1">Description</p>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">{detail.description}</p>
+              </div>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => startDownload(detail.title, detail.fileUrl)}
+                  className="inline-flex items-center justify-center gap-2 bg-secondary text-on-primary px-6 py-3 rounded font-label-bold text-label-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                >
+                  <Download size={18} />
+                  <span>Download</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+      )}
 
       {downloadTarget && (
         <PublicationDownloadForm

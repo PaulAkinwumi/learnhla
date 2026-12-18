@@ -7,26 +7,29 @@ const footerGroups = [
     links: [
       { label: 'About Us', to: '/about' },
       { label: 'Services', to: '/services' },
+      { label: 'Contact Us', to: '/contact' },
     ],
   },
   {
     heading: 'Programmes',
-    links: [{ label: 'Courses', to: '/courses' }],
+    links: [
+      { label: 'Courses', to: '/courses' },
+      { label: 'Faculty', to: '/about#faculty' },
+    ],
   },
   {
-    heading: 'Learn',
+    heading: 'Knowledge',
     links: [
-      { label: 'Resources', to: '/resources' },
       { label: 'Webinars', to: '/webinars' },
-      { label: 'Publications', to: '/publications' },
       { label: 'Insights', to: '/insights' },
+      { label: 'Publications', to: '/publications' },
+      { label: 'Resources', to: '/resources' },
     ],
   },
   {
     heading: 'Legal',
     links: [
-      { label: 'Contact Us', to: '/contact' },
-      { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'Privacy', to: '/privacy' },
     ],
   },
 ];
@@ -52,7 +55,7 @@ export default function Footer() {
       <div className="col-span-12 md:col-span-4 mb-8 md:mb-0 flex flex-col justify-between">
         <div>
           <img
-            src={`${import.meta.env.BASE_URL}hla white logo.png`}
+            src={`${import.meta.env.BASE_URL}HLA Official white logo.png`}
             alt="HLA Africa"
             className="h-14 w-auto mb-4"
           />

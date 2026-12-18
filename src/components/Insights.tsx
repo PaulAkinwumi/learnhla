@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, FileText, Download, ArrowUpRight } from 'lucide-react';
+import { Play, FileText } from 'lucide-react';
 import {
   listRows,
   youtubeThumb,
@@ -60,10 +60,10 @@ export default function Insights() {
           </p>
         </div>
         <Link
-          className="hidden md:flex items-center gap-2 font-label-bold text-label-bold text-primary whitespace-nowrap"
+          className="hidden md:inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded whitespace-nowrap hover:bg-primary/5 transition-colors"
           to="/resources"
         >
-          View All Resources <ArrowUpRight size={16} />
+          View All Resources
         </Link>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
@@ -106,9 +106,9 @@ export default function Insights() {
             </p>
             <Link
               to="/webinars"
-              className="font-label-bold text-label-bold text-primary flex items-center gap-1 mt-auto"
+              className="mt-auto inline-flex items-center justify-center self-start font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded hover:bg-primary/5 transition-colors"
             >
-              Watch Recording <ArrowUpRight size={14} />
+              Watch Recording
             </Link>
           </div>
         </div>
@@ -134,8 +134,8 @@ export default function Insights() {
                     {b.title}
                   </h5>
                   <p className="font-body-sm text-body-sm text-on-surface-variant text-xs mb-2">{b.meta}</p>
-                  <span className="font-label-bold text-label-bold text-primary text-xs flex items-center gap-1">
-                    Read more <Download size={14} />
+                  <span className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-4 py-2 rounded text-xs">
+                    Read more
                   </span>
                 </div>
               </Link>

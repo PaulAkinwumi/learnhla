@@ -1,3 +1,9 @@
+const alphaColor = (variable, fallback) =>
+  ({ opacityValue }) =>
+    opacityValue === undefined
+      ? `var(${variable}, ${fallback})`
+      : `color-mix(in srgb, var(${variable}, ${fallback}) ${Number(opacityValue) * 100}%, transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -17,12 +23,12 @@ export default {
         'tertiary-fixed-dim': '#ffb77d',
         'on-tertiary-fixed-variant': '#6e3900',
         'on-primary-container': '#778db2',
-        'primary-fixed-dim': 'var(--color-primary-fixed-dim, #b1c7f0)',
+        'primary-fixed-dim': alphaColor('--color-primary-fixed-dim', '#b1c7f0'),
         'secondary-fixed-dim': '#D98E90',
         'on-secondary-fixed': '#00201d',
         'on-error-container': '#93000a',
         'on-surface': '#191c1e',
-        'on-primary': 'var(--color-on-primary, #ffffff)',
+        'on-primary': alphaColor('--color-on-primary', '#ffffff'),
         'inverse-surface': '#2d3133',
         primary: 'var(--color-primary, #001026)',
         'inverse-on-surface': '#eff1f3',

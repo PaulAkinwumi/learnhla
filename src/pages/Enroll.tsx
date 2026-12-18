@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { getCourseBySlug } from '@/data/courses';
 import { countries } from '@/data/countries';
 import { createEnrollment } from '@/lib/api';
@@ -167,9 +167,9 @@ export default function EnrollPage() {
         <section className="mb-8">
           <Link
             to={`/courses/${course.slug}`}
-            className="inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary uppercase tracking-wider hover:opacity-80 transition-opacity duration-200 mb-6"
+            className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded uppercase tracking-wider hover:bg-primary/5 transition-colors duration-200 mb-6"
           >
-            <ArrowLeft size={14} /> Back to course
+            Back to course
           </Link>
           <h1 className="mt-4 font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-background uppercase">
             Programme Enrolment Form
@@ -504,18 +504,16 @@ export default function EnrollPage() {
                 <button
                   type="button"
                   onClick={() => navigate(`/courses/${course.slug}`)}
-                  className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-on-primary bg-on-surface hover:opacity-90 active:opacity-80 rounded transition-opacity shadow-sm focus:outline-none focus:ring-2 focus:ring-on-surface focus:ring-offset-2"
+                  className="font-label-bold text-label-bold text-primary px-6 py-3 border border-primary rounded uppercase tracking-wider hover:bg-primary/5 transition-colors duration-200"
                 >
-                  <ArrowLeft size={16} className="mr-1.5" />
                   Back
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center px-7 py-2.5 text-sm font-bold tracking-wide text-on-primary bg-secondary hover:opacity-90 active:opacity-80 rounded transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="font-label-bold text-label-bold bg-secondary text-on-primary px-10 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200 inline-flex items-center justify-center disabled:opacity-50"
                 >
-                  <span>{submitting ? 'Submitting…' : 'Complete Enrolment'}</span>
-                  <ArrowRight size={16} className="ml-2" />
+                  {submitting ? 'Submitting…' : 'Complete Enrolment'}
                 </button>
               </div>
             </div>

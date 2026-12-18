@@ -66,10 +66,10 @@ export default function Services() {
               Measurable outcomes across the continent.
             </p>
           </div>
-          <div className="space-y-8 relative">
+          <div className="space-y-4 relative">
             {stats.map((stat) => (
-              <div key={stat.label} className="border-l-4 border-primary pl-6">
-                <div className="font-display-lg text-display-lg text-on-background mb-1">{stat.value}</div>
+              <div key={stat.label} className="bg-white/70 border border-primary/15 rounded-lg p-5">
+                <div className="font-display-lg text-display-lg text-primary mb-1">{stat.value}</div>
                 <div className="font-label-bold text-label-bold text-on-surface-variant uppercase">{stat.label}</div>
               </div>
             ))}

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   BarChart3,
   ClipboardList,
   FileText,
@@ -161,8 +160,8 @@ export default function AdminDashboard() {
               </div>
               <h3 className="mt-4 font-headline-sm text-headline-sm text-on-background">{section.label}</h3>
               <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">{section.description}</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 font-label-bold text-label-bold text-secondary uppercase tracking-wider">
-                Open <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              <span className="mt-4 inline-flex items-center justify-center self-start font-label-bold text-label-bold text-primary border border-primary px-4 py-2 rounded uppercase tracking-wider">
+                Open
               </span>
             </Link>
           ))}
@@ -180,8 +179,8 @@ export default function AdminDashboard() {
             <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
               Image album, video archives, alumni stories and news.
             </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 font-label-bold text-label-bold text-secondary uppercase tracking-wider">
-              Open <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            <span className="mt-4 inline-flex items-center justify-center self-start font-label-bold text-label-bold text-primary border border-primary px-4 py-2 rounded uppercase tracking-wider">
+              Open
             </span>
           </Link>
         </div>

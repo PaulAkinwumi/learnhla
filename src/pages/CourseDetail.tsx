@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  ArrowRight,
   Award,
   BarChart2,
   Building2,
   CalendarDays,
   Check,
-  ChevronDown,
   Clock,
   GraduationCap,
   Laptop,
   Lock,
   Mail,
   Megaphone,
+  Minus,
   PlayCircle,
+  Plus,
   Quote,
   ShieldCheck,
   MapPin,
@@ -183,10 +183,11 @@ function Accordion({ items }: { items: { header: string; tag: string; body: stri
                 </span>
                 <span className="font-headline-sm text-headline-sm text-on-background">{item.header}</span>
               </span>
-              <ChevronDown
-                size={22}
-                className={`shrink-0 text-secondary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-              />
+              {isOpen ? (
+                <Minus size={22} className="shrink-0 text-secondary" />
+              ) : (
+                <Plus size={22} className="shrink-0 text-secondary" />
+              )}
             </button>
             {isOpen && (
               <div className="px-6 md:px-8 pb-8">
@@ -276,9 +277,9 @@ export default function CourseDetail() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to={`/courses/${course.slug}/enroll`}
-              className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-4 rounded inline-flex items-center gap-2 uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+              className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
             >
-              Enrol Now <ArrowRight size={16} />
+              Enrol Now
             </Link>
           </div>
 
@@ -421,10 +422,11 @@ export default function CourseDetail() {
                         </span>
                         <span className="font-headline-sm text-headline-sm text-on-background">{m.title}</span>
                       </span>
-                      <ChevronDown
-                        size={22}
-                        className={`shrink-0 text-secondary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-                      />
+                      {isOpen ? (
+                        <Minus size={22} className="shrink-0 text-secondary" />
+                      ) : (
+                        <Plus size={22} className="shrink-0 text-secondary" />
+                      )}
                     </button>
                     {isOpen && (
                       <div className="px-6 md:px-8 pb-8">
@@ -483,8 +485,8 @@ export default function CourseDetail() {
               <div className="p-5">
                 <h3 className="font-headline-sm text-headline-sm text-on-background">{f.name}</h3>
                 <p className="mt-1.5 font-body-sm text-body-sm text-secondary font-medium leading-snug">{f.role}</p>
-                <span className="mt-3 inline-flex items-center gap-2 font-label-bold text-label-bold text-on-background uppercase tracking-wider group-hover:text-secondary transition-colors duration-200">
-                  Read biography <ArrowRight size={14} />
+                <span className="mt-4 inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-4 py-2 rounded uppercase tracking-wider group-hover:bg-primary/5 transition-colors duration-200">
+                  Read biography
                 </span>
               </div>
             </button>
@@ -572,9 +574,9 @@ export default function CourseDetail() {
             </ul>
             <Link
               to={`/courses/${course.slug}/enroll`}
-              className="mt-10 font-label-bold text-label-bold bg-secondary text-on-primary px-6 py-4 rounded inline-flex items-center justify-center gap-2 uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+              className="mt-10 font-label-bold text-label-bold bg-secondary text-on-primary px-6 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
             >
-              Apply as an individual <ArrowRight size={16} />
+              Apply as an individual
             </Link>
           </div>
 
@@ -639,13 +641,13 @@ export default function CourseDetail() {
           <div className="flex flex-wrap gap-4 shrink-0">
             <Link
               to={`/courses/${course.slug}/enroll`}
-              className="font-label-bold text-label-bold bg-on-primary text-primary px-8 py-4 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+              className="font-label-bold text-label-bold bg-on-primary text-primary px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
             >
-              Enrol Now <ArrowRight size={16} className="inline" />
+              Enrol Now
             </Link>
             <Link
               to="/courses"
-              className="font-label-bold text-label-bold text-on-primary border border-on-primary/40 px-8 py-4 rounded uppercase tracking-wider hover:bg-on-primary/10 transition-colors duration-200 inline-flex items-center"
+              className="font-label-bold text-label-bold text-on-primary border border-on-primary/40 px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:bg-on-primary/10 transition-colors duration-200"
             >
               Browse Courses
             </Link>

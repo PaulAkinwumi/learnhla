@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Laptop, School, MapPin, ArrowRight, Search } from 'lucide-react';
+import { Clock, Laptop, School, MapPin, Search } from 'lucide-react';
 import { courses, type DurationIcon } from '@/data/courses';
 
 const levelOptions = [
@@ -157,8 +157,8 @@ export default function CoursesPage() {
                 </div>
               </div>
               <div className="mt-6 flex justify-end items-center">
-                <span className="font-label-bold text-label-bold text-secondary flex items-center gap-1 group-hover:gap-2 transition-all">
-                  {course.cta} <ArrowRight size={16} />
+                <span className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary bg-primary/10 px-5 py-2.5 rounded">
+                  {course.cta}
                 </span>
               </div>
             </div>
