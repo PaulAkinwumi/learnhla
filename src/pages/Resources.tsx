@@ -8,7 +8,7 @@ type GalleryPreview = { title: string; date_label: string; image_url: string };
 
 function CardShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-surface-container-lowest rounded-lg border border-surface-variant overflow-hidden hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)] transition-shadow duration-300 flex flex-col h-full">
+    <div className="bg-surface-container-lowest rounded-lg border border-surface-variant overflow-hidden transition-shadow duration-300 flex flex-col h-full">
       {children}
     </div>
   );
@@ -19,7 +19,10 @@ function CardBody({ children }: { children: React.ReactNode }) {
 }
 
 const outlineBtn =
-  'inline-flex items-center justify-center self-start px-4 py-2 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded hover:bg-secondary hover:text-on-primary transition-colors duration-200';
+  'inline-flex items-center justify-center self-start px-4 py-2 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded';
+
+const redBtn =
+  'inline-flex items-center justify-center self-start px-4 py-2 bg-primary text-white font-label-bold text-label-bold uppercase tracking-wider rounded';
 
 export default function ResourcesPage() {
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
@@ -147,11 +150,11 @@ export default function ResourcesPage() {
                     href={youtubeWatchUrl(video.youtube_url)}
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-surface-container-lowest rounded-lg border border-surface-variant overflow-hidden hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)] transition-shadow duration-300 flex flex-col h-full group"
+                    className="bg-surface-container-lowest rounded-lg border border-surface-variant overflow-hidden transition-shadow duration-300 flex flex-col h-full group"
                   >
                     <div className="relative h-48 bg-surface-variant">
                       <img src={youtubeThumb(video.youtube_url)} alt={video.title} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-primary/10 flex items-center justify-center group-hover:bg-primary/25 transition-colors duration-200">
+                      <div className="absolute inset-0 bg-primary/10 flex items-center justify-center transition-colors duration-200">
                         <span className="bg-[#FF0000] text-white rounded-lg w-14 h-10 flex items-center justify-center shadow-lg">
                           <Play size={20} fill="currentColor" className="ml-0.5" />
                         </span>
@@ -160,7 +163,7 @@ export default function ResourcesPage() {
                     <CardBody>
                       <h3 className="font-headline-sm text-base text-on-background line-clamp-2">{video.title}</h3>
                       <div className="mt-auto pt-5">
-                        <span className={outlineBtn}>Watch on YouTube</span>
+                        <span className={redBtn}>Watch on YouTube</span>
                       </div>
                     </CardBody>
                   </a>
@@ -241,7 +244,7 @@ export default function ResourcesPage() {
                 type="button"
                 onClick={() => setPreview(null)}
                 aria-label="Close image"
-                className="w-9 h-9 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200 shrink-0"
+                className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-200 shrink-0"
               >
                 <X size={18} />
               </button>

@@ -16,8 +16,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
-      <Link to="/" className="flex items-center">
+    <nav className="fixed top-0 w-full z-50 flex items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
+      <Link to="/" className="flex items-center shrink-0">
         <img
           src={`${import.meta.env.BASE_URL}alogo500.png`}
           alt="HLA Africa"
@@ -29,14 +29,14 @@ export default function Navbar() {
           className="h-12 w-auto hidden dark:block"
         />
       </Link>
-      <ul className="hidden md:flex gap-2 lg:gap-8 absolute left-1/2 -translate-x-1/2">
+      <ul className="hidden md:flex items-center gap-4 lg:gap-6 ml-8 lg:ml-10">
         {navLinks.map((link) => (
           <li key={link.label}>
             <NavLink
               to={link.to}
                 className={({ isActive }) =>
                   isActive
-                    ? 'text-secondary font-bold border-b-2 border-secondary pb-1 font-body-md text-[11px] lg:text-body-md transition-colors duration-200 whitespace-nowrap'
+                    ? 'text-secondary font-bold border-b-2 border-secondary pb-1 font-body-md text-[11px] lg:text-body-md whitespace-nowrap'
                     : 'text-on-surface-variant font-body-md text-[11px] lg:text-body-md whitespace-nowrap'
                 }
             >
@@ -45,16 +45,16 @@ export default function Navbar() {
           </li>
         ))}
       </ul>
-      <div className="flex items-center gap-4 ml-auto">
+      <div className="flex items-center gap-4 ml-auto pl-6 lg:pl-10">
         <Link
           to="/services#intake-form"
-          className="hidden md:inline-flex font-label-bold text-label-bold text-primary px-5 py-2.5 border border-primary rounded hover:bg-primary/5 transition-colors duration-200"
+          className="hidden md:inline-flex font-label-bold text-label-bold text-primary px-5 py-2.5 border border-primary rounded"
         >
           Enterprise Inquiries
         </Link>
         <Link
           to="/courses"
-          className="font-label-bold text-label-bold bg-primary text-on-primary px-6 py-2.5 rounded"
+          className="font-label-bold text-label-bold bg-primary text-white px-6 py-2.5 rounded inline-flex items-center justify-center"
         >
           Explore Courses
         </Link>

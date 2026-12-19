@@ -9,7 +9,7 @@ export const inputCls =
 export const labelCls = 'block font-label-bold text-label-bold text-on-surface mb-1.5 uppercase tracking-wider';
 
 export const btnPrimary =
-  'inline-flex items-center justify-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-on-primary bg-secondary rounded hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-white bg-secondary rounded hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed';
 
 export const btnSecondary =
   'inline-flex items-center justify-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-on-background border border-outline-variant rounded hover:bg-surface-container-low transition-colors disabled:opacity-50 disabled:cursor-not-allowed';
@@ -97,7 +97,7 @@ export function Modal({
           <button
             onClick={onClose}
             aria-label="Close dialog"
-            className="w-9 h-9 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200"
+            className="w-9 h-9 rounded-full bg-surface-container hover:bg-secondary hover:text-white flex items-center justify-center text-on-surface transition-colors duration-200"
           >
             <X size={18} />
           </button>
@@ -603,7 +603,7 @@ export function ConfirmDialog({
           type="button"
           onClick={onConfirm}
           disabled={busy}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-on-primary bg-secondary rounded hover:opacity-90 transition-opacity disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-white bg-secondary rounded hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           <Trash2 size={16} />
           {busy ? 'Deleting…' : confirmLabel}

@@ -36,7 +36,7 @@ export default function Services() {
         <div className="lg:col-span-8 space-y-8">
           <div>
             <h2 className="font-headline-md text-headline-md mb-4 text-white">Our Services</h2>
-            <p className="font-body-md text-body-md text-primary-fixed max-w-xl">
+            <p className="font-body-md text-body-md text-white max-w-xl">
               Tailored advisory and implementation support for health systems, governments, and private sector
               organisations.
             </p>
@@ -45,12 +45,12 @@ export default function Services() {
             {services.map((s) => (
               <div
                 key={s.title}
-                className="bg-surface-container-lowest p-6 rounded border border-surface-container-highest hover:shadow-lg transition-shadow cursor-pointer group"
+                className="bg-surface-container-lowest p-6 rounded border border-surface-container-highest cursor-pointer"
               >
                 <span className="inline-flex w-12 h-12 items-center justify-center rounded-lg bg-primary/10 text-primary mb-4">
                   <s.icon size={26} />
                 </span>
-                <h3 className="font-headline-sm text-headline-sm text-on-background mb-2 group-hover:text-primary transition-colors">
+                <h3 className="font-headline-sm text-headline-sm text-on-background mb-2">
                   {s.title}
                 </h3>
                 <p className="font-body-sm text-body-sm text-on-surface-variant">{s.desc}</p>

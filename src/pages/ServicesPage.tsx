@@ -102,7 +102,7 @@ export default function ServicesPage() {
           <div className="pt-4 flex flex-wrap gap-4">
             <a
               href="#intake-form"
-              className="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded inline-flex items-center justify-center"
+              className="bg-primary text-white font-label-bold text-label-bold px-8 py-4 rounded inline-flex items-center justify-center"
             >
               Request a Consultation
             </a>
@@ -123,18 +123,15 @@ export default function ServicesPage() {
       {/* Services Grid */}
       <section className="mb-32">
         <div className="flex items-center gap-4 mb-10 border-b border-outline-variant pb-4 flex-wrap">
-          <span className="font-label-bold text-label-bold text-secondary uppercase tracking-widest">
-            Our Expertise
-          </span>
           <h2 className="font-headline-md text-headline-md text-on-background">Core Advisory Modules</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
           {modules.map((m) => (
             <div
               key={m.title}
-              className={`${m.span} bg-surface rounded border border-outline-variant p-8 hover:shadow-lg transition-shadow duration-300 group cursor-pointer relative overflow-hidden`}
+              className={`${m.span} bg-surface rounded border border-outline-variant p-8 transition-shadow duration-300 group cursor-pointer relative overflow-hidden`}
             >
-              <div className="absolute top-0 left-0 w-1 h-full bg-transparent group-hover:bg-secondary transition-colors duration-300" />
+              <div className="absolute top-0 left-0 w-1 h-full bg-transparent transition-colors duration-300" />
               <div className="flex items-start gap-4 mb-6">
                 <div className="p-3 bg-surface-container-high rounded text-secondary">
                   <m.icon size={28} />
@@ -275,7 +272,7 @@ export default function ServicesPage() {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="w-full bg-primary text-on-primary hover:bg-primary-container font-label-bold text-label-bold px-6 py-4 rounded transition-colors duration-200 mt-4 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-primary text-white font-label-bold text-label-bold px-6 py-4 rounded transition-colors duration-200 mt-4 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === 'submitting' ? (
                   <>

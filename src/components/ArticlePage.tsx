@@ -24,7 +24,7 @@ export default function ArticlePage({
       <div className="max-w-[980px] mx-auto px-margin-mobile md:px-margin-desktop">
         <Link
           to={backTo}
-          className="inline-flex items-center justify-center px-5 py-2.5 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded hover:bg-secondary hover:text-on-primary transition-colors duration-200"
+          className="inline-flex items-center justify-center px-5 py-2.5 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded transition-colors duration-200"
           aria-label={backLabel}
         >
           {backLabel}
@@ -61,7 +61,7 @@ export default function ArticlePage({
         <div className="mt-12 pt-8 border-t border-outline-variant">
           <Link
             to={backTo}
-            className="inline-flex items-center justify-center px-5 py-2.5 bg-secondary text-on-primary border border-secondary font-label-bold text-label-bold uppercase tracking-wider rounded hover:bg-transparent hover:text-secondary transition-colors duration-200"
+            className="inline-flex items-center justify-center px-5 py-2.5 bg-secondary text-white border border-secondary font-label-bold text-label-bold uppercase tracking-wider rounded transition-colors duration-200"
           >
             {backLabel}
           </Link>

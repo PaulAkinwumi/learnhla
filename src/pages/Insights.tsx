@@ -2,18 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listRows, type Insight as InsightRow } from '@/lib/api';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { formatDateTime } from '@/lib/format';
 
 const categories = ['All Insights', 'Leadership', 'Policy', 'Clinical Excellence', 'Innovation', 'News'] as const;
-
-function initials(name: string) {
-  return name
-    .split(' ')
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-}
 
 export default function InsightsPage() {
   const [activeCategory, setActiveCategory] = useState<string>('All Insights');
@@ -72,19 +62,10 @@ export default function InsightsPage() {
               <p className="font-body-lg text-body-lg text-on-surface-variant mb-8">
                 {featured.excerpt}
               </p>
-              <div className="flex items-center justify-between gap-4 mt-auto flex-wrap">
-                <div className="flex items-center space-x-3 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold shrink-0">
-                    {initials(featured.author || 'HLA')}
-                  </div>
-                  <div className="min-w-0">
-                    <span className="font-label-bold text-label-bold text-on-surface block">{featured.author}</span>
-                    <span className="font-body-sm text-body-sm text-on-surface-variant block">{formatDateTime(featured.created_at)}</span>
-                  </div>
-                </div>
+              <div className="mt-auto">
                 <Link
                   to={`/insights/${featured.id}`}
-                  className="inline-flex items-center justify-center px-5 py-2.5 border border-secondary bg-secondary text-on-primary font-label-bold text-label-bold uppercase tracking-wider rounded hover:bg-transparent hover:text-secondary transition-colors duration-200 shrink-0"
+                  className="inline-flex items-center justify-center px-5 py-2.5 border border-secondary bg-secondary text-white font-label-bold text-label-bold uppercase tracking-wider rounded"
                 >
                   Read More
                 </Link>
@@ -122,7 +103,7 @@ export default function InsightsPage() {
             {filtered.map((article) => (
               <div
                 key={article.id}
-                className="group bg-surface-container-lowest border border-surface-variant rounded flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)]"
+                className="group bg-surface-container-lowest border border-surface-variant rounded flex flex-col overflow-hidden transition-all duration-300 shadow-sm"
               >
                 <div className="h-48 w-full overflow-hidden bg-surface-container flex items-center justify-center text-on-surface-variant">
                   {article.image_url ? (
@@ -139,11 +120,11 @@ export default function InsightsPage() {
                   </div>
                   <h3 className="font-headline-sm text-headline-sm text-on-background mb-3">{article.title}</h3>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mb-6 flex-grow">{article.excerpt}</p>
-                  <div className="mt-auto flex items-center justify-between gap-3">
-                    <p className="font-label-bold text-label-bold text-primary uppercase tracking-wider min-w-0 truncate">{article.author}</p>
+                  <div className="mt-auto">
+                    <p className="font-label-bold text-label-bold text-primary uppercase tracking-wider mb-4">{article.author}</p>
                     <Link
                       to={`/insights/${article.id}`}
-                      className="inline-flex items-center justify-center px-4 py-2 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded hover:bg-secondary hover:text-on-primary transition-colors duration-200 shrink-0"
+                      className="inline-flex items-center justify-center px-4 py-2 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded"
                     >
                       Read More
                     </Link>

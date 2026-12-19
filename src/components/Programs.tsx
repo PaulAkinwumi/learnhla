@@ -94,7 +94,7 @@ export default function Programs() {
           </p>
         </div>
         <Link
-          className="hidden md:inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded whitespace-nowrap hover:bg-primary/5 transition-colors"
+          className="hidden md:inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded whitespace-nowrap"
           to="/courses"
         >
           View All Programmes
@@ -105,31 +105,26 @@ export default function Programs() {
           <Link
             key={p.badge}
             to={`/courses/${p.slug}`}
-            className="bg-surface-container-lowest border border-surface-container-highest rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 group flex flex-col h-full cursor-pointer"
+            className="bg-surface-container-lowest border border-surface-container-highest rounded-lg overflow-hidden flex flex-col h-full"
           >
             <div className="h-48 relative overflow-hidden">
               <img
                 src={p.image}
                 alt={p.alt}
-                className="bg-cover bg-center w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                className="bg-cover bg-center w-full h-full object-cover"
               />
               <div className="absolute top-4 left-4 bg-primary text-white font-label-bold text-label-bold px-2 py-1 rounded">
                 {p.badge}
               </div>
             </div>
-            <div className="p-6 flex flex-col flex-grow">
-              <div className="flex items-center gap-2 mb-3 flex-wrap">
-                <span className="font-label-bold text-label-bold text-primary bg-primary/10 px-2 py-1 rounded">
-                  {p.audience}
-                </span>
-                <span className="font-label-bold text-label-bold text-outline">•</span>
-                <span className="font-label-bold text-label-bold text-outline">{p.duration}</span>
-              </div>
-              <h3 className="font-headline-sm text-headline-sm text-on-background mb-4 flex-grow">
+            <div className="p-6 flex flex-col items-start text-left flex-grow">
+              <p className="font-label-bold text-label-bold text-primary mb-2">{p.audience}</p>
+              <p className="font-label-bold text-label-bold text-outline mb-2">{p.duration}</p>
+              <h3 className="font-headline-sm text-headline-sm text-on-background mb-6 flex-grow">
                 {p.title}
               </h3>
-              <div className="pt-4 border-t border-surface-container-highest mt-auto">
-                <span className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary bg-primary/10 px-5 py-2.5 rounded">
+              <div className="pt-4 border-t border-surface-container-highest mt-auto w-full">
+                <span className="inline-flex items-center justify-center font-label-bold text-label-bold bg-primary text-white px-5 py-2.5 rounded">
                   Browse Courses
                 </span>
               </div>

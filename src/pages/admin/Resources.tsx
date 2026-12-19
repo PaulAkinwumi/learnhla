@@ -146,7 +146,7 @@ function Toolbar({
       <button
         type="button"
         onClick={onCreate}
-        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-on-primary bg-secondary rounded hover:opacity-90 transition-opacity"
+        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-white bg-secondary rounded hover:opacity-90 transition-opacity"
       >
         <Plus size={16} />
         {createLabel}

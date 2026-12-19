@@ -106,7 +106,7 @@ export default function AdminProfile() {
         onClick={() => setOpen((value) => !value)}
         className="group w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left hover:bg-surface-container-low transition-colors"
       >
-        <span className="w-9 h-9 shrink-0 rounded-full bg-secondary text-on-primary flex items-center justify-center font-label-bold text-label-bold uppercase">
+        <span className="w-9 h-9 shrink-0 rounded-full bg-secondary text-white flex items-center justify-center font-label-bold text-label-bold uppercase">
           {initials}
         </span>
         <span className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ export default function AdminProfile() {
             {signedIn ? (
               <>
                 <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 shrink-0 rounded-full bg-secondary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm uppercase">
+                  <span className="w-11 h-11 shrink-0 rounded-full bg-secondary text-white flex items-center justify-center font-headline-sm text-headline-sm uppercase">
                     {initials}
                   </span>
                   <div className="min-w-0">
@@ -197,7 +197,7 @@ export default function AdminProfile() {
                   <button
                     type="submit"
                     disabled={signingIn || !isSupabaseConfigured}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-label-bold text-label-bold uppercase tracking-wider text-on-primary bg-secondary hover:opacity-90 transition-opacity disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-label-bold text-label-bold uppercase tracking-wider text-white bg-secondary hover:opacity-90 transition-opacity disabled:opacity-50"
                   >
                     <LogIn size={16} />
                     {signingIn ? 'Signing in…' : 'Sign in'}

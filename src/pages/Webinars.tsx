@@ -81,25 +81,25 @@ export default function WebinarsPage() {
           filtered.map((webinar) => (
             <article
               key={webinar.id}
-              className="video-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow duration-300 group"
+              className="video-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col shadow-sm group"
             >
               <div className="relative w-full aspect-video overflow-hidden bg-surface-container">
                 <img
                   src={youtubeThumb(webinar.youtube_url)}
                   alt={webinar.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-black/10" />
                 <a
                   href={youtubeWatchUrl(webinar.youtube_url)}
                   target="_blank"
                   rel="noreferrer"
-                  className="play-button-overlay absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-on-primary rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-all duration-300 group-hover:bg-secondary"
+                  className="play-button-overlay absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FF0000] text-white rounded-lg w-14 h-10 flex items-center justify-center shadow-lg"
                   aria-label={`Watch ${webinar.title}`}
                 >
-                  <Play size={24} fill="currentColor" />
+                  <Play size={20} fill="currentColor" className="ml-0.5" />
                 </a>
-                <div className="absolute bottom-3 right-3 bg-primary/80 backdrop-blur-sm text-on-primary font-label-bold text-[10px] py-1 px-2 rounded flex items-center gap-1">
+                <div className="absolute bottom-3 right-3 bg-[#FF0000] text-white font-label-bold text-[10px] py-1 px-2 rounded flex items-center gap-1">
                   <MonitorPlay size={14} />
                   Watch on YouTube
                 </div>

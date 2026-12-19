@@ -93,7 +93,7 @@ export default function PublicationDownloadForm({ publicationTitle, fileUrl, onC
           <button
             onClick={onClose}
             aria-label="Close dialog"
-            className="w-9 h-9 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200 shrink-0"
+            className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-200 shrink-0"
           >
             <X size={18} />
           </button>
@@ -126,7 +126,7 @@ export default function PublicationDownloadForm({ publicationTitle, fileUrl, onC
                 <button
                   type="button"
                   onClick={onClose}
-                  className="font-label-bold text-label-bold bg-secondary text-on-primary px-6 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+                  className="font-label-bold text-label-bold bg-secondary text-white px-6 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200"
                 >
                   Close
                 </button>
@@ -267,7 +267,7 @@ export default function PublicationDownloadForm({ publicationTitle, fileUrl, onC
                     latest reports and other activities? <span className="text-secondary">*</span>
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-lg">
-                    <label className="flex items-center p-2.5 border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low transition-colors">
+                    <label className="flex items-center p-2.5 border border-outline-variant rounded cursor-pointer transition-colors">
                       <input
                         className="h-4 w-4 text-secondary focus:ring-secondary border-outline-variant"
                         name="consent_updates"
@@ -277,7 +277,7 @@ export default function PublicationDownloadForm({ publicationTitle, fileUrl, onC
                       />
                       <span className="ml-2.5 text-xs font-semibold text-on-surface">Yes, I consent</span>
                     </label>
-                    <label className="flex items-center p-2.5 border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low transition-colors">
+                    <label className="flex items-center p-2.5 border border-outline-variant rounded cursor-pointer transition-colors">
                       <input
                         className="h-4 w-4 text-secondary focus:ring-secondary border-outline-variant"
                         name="consent_updates"
@@ -295,7 +295,7 @@ export default function PublicationDownloadForm({ publicationTitle, fileUrl, onC
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center px-7 py-3 text-sm font-bold tracking-wide text-on-primary bg-secondary hover:opacity-90 active:opacity-80 rounded transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center px-7 py-3 text-sm font-bold tracking-wide text-white bg-secondary active:opacity-80 rounded transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Download size={16} className="mr-2" />
                   <span>{submitting ? 'Preparing download…' : 'Submit & download publication'}</span>

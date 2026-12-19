@@ -111,7 +111,7 @@ export default function AdminWebinars() {
         action={
           <button
             type="button"
-            className="inline-flex items-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-on-primary bg-secondary rounded hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-white bg-secondary rounded hover:opacity-90 transition-opacity"
             onClick={() => {
               setForm({ ...emptyForm });
               setFormError(null);
@@ -156,7 +156,7 @@ export default function AdminWebinars() {
                     <Play size={28} />
                   </div>
                 )}
-                <span className="absolute bottom-2 left-2 bg-on-surface/80 text-on-primary font-label-bold text-[10px] uppercase tracking-wider px-2 py-1 rounded">
+                <span className="absolute bottom-2 left-2 bg-on-surface/80 text-white font-label-bold text-[10px] uppercase tracking-wider px-2 py-1 rounded">
                   #{stripHash(row.category)}
                 </span>
               </div>

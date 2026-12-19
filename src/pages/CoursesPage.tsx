@@ -115,13 +115,13 @@ export default function CoursesPage() {
           <Link
             key={course.id}
             to={`/courses/${course.slug}`}
-            className="block bg-surface-container-lowest border border-surface-variant rounded overflow-hidden hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)] transition-all duration-300 group flex flex-col h-full cursor-pointer"
+            className="block bg-surface-container-lowest border border-surface-variant rounded overflow-hidden transition-all duration-300 group flex flex-col h-full cursor-pointer"
           >
             <div className="relative aspect-video w-full overflow-hidden">
               <img
                 src={course.image}
                 alt={course.alt}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover transition-transform duration-500"
               />
               {course.status === 'selfpaced' && (
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
@@ -129,7 +129,7 @@ export default function CoursesPage() {
               <div
                 className={`absolute top-4 right-4 font-label-bold text-label-bold px-3 py-1 rounded uppercase tracking-wide ${
                   course.status === 'enrolling'
-                    ? 'bg-secondary text-on-secondary'
+                    ? 'bg-secondary text-white'
                     : 'bg-surface-variant text-on-surface'
                 }`}
               >
@@ -157,7 +157,7 @@ export default function CoursesPage() {
                 </div>
               </div>
               <div className="mt-6 flex justify-end items-center">
-                <span className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary bg-primary/10 px-5 py-2.5 rounded">
+                <span className="inline-flex items-center justify-center font-label-bold text-label-bold bg-primary text-white px-5 py-2.5 rounded">
                   {course.cta}
                 </span>
               </div>

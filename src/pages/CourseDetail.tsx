@@ -78,7 +78,7 @@ function Modal({
         <button
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute top-5 right-5 w-10 h-10 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200"
+          className="absolute top-5 right-5 w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-200"
         >
           <X size={20} />
         </button>
@@ -118,7 +118,7 @@ function FacultyDrawer({ person, onClose }: { person: FacultyMember | null; onCl
           <button
             onClick={onClose}
             aria-label="Close biography"
-            className="absolute top-6 right-margin-mobile md:right-margin-desktop w-10 h-10 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200"
+            className="absolute top-6 right-margin-mobile md:right-margin-desktop w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-200"
           >
             <X size={20} />
           </button>
@@ -144,7 +144,7 @@ function FacultyDrawer({ person, onClose }: { person: FacultyMember | null; onCl
                 <div className="mt-10">
                   <button
                     onClick={onClose}
-                    className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+                    className="font-label-bold text-label-bold bg-secondary text-white px-8 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200"
                   >
                     Close
                   </button>
@@ -228,7 +228,7 @@ export default function CourseDetail() {
         <p className="font-body-lg text-body-lg text-on-surface-variant">It may have been moved or is no longer open for enrolment.</p>
         <Link
           to="/courses"
-          className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+          className="font-label-bold text-label-bold bg-secondary text-white px-8 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200"
         >
           Back to all courses
         </Link>
@@ -244,7 +244,7 @@ export default function CourseDetail() {
   return (
     <div className="flex-grow pb-24 px-margin-mobile md:px-margin-desktop w-full flex flex-col">
       {/* ===== Discount bar ===== */}
-      <div className="sticky top-20 z-40 -mx-margin-mobile md:-mx-margin-desktop flex items-center justify-center gap-3 bg-secondary text-on-primary px-margin-mobile py-3 font-body-sm text-body-sm text-center shadow-md">
+      <div className="sticky top-20 z-40 -mx-margin-mobile md:-mx-margin-desktop flex items-center justify-center gap-3 bg-secondary text-white px-margin-mobile py-3 font-body-sm text-body-sm text-center shadow-md">
         <Megaphone size={16} className="shrink-0" />
         <span>
           Ends soon! Enrol now to enjoy a discount of 10% immediately. Apply to join the next cohort.
@@ -277,7 +277,7 @@ export default function CourseDetail() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to={`/courses/${course.slug}/enroll`}
-              className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+              className="font-label-bold text-label-bold bg-secondary text-white px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider transition-opacity duration-200"
             >
               Enrol Now
             </Link>
@@ -304,7 +304,7 @@ export default function CourseDetail() {
           <div className="relative rounded-2xl overflow-hidden border border-outline-variant shadow-[0_24px_60px_-16px_rgba(25,28,30,0.4)]">
             <img src={course.image} alt={course.alt} className="w-full object-cover aspect-[4/3]" />
             <div className="absolute inset-0 bg-gradient-to-t from-on-surface/50 via-transparent to-transparent" />
-            <span className="absolute bottom-4 left-4 font-label-bold text-label-bold text-on-primary bg-on-surface/40 backdrop-blur-sm px-3 py-1.5 rounded uppercase tracking-wider">
+            <span className="absolute bottom-4 left-4 font-label-bold text-label-bold text-white bg-primary px-3 py-1.5 rounded uppercase tracking-wider">
               {course.imageBadge}
             </span>
           </div>
@@ -348,7 +348,7 @@ export default function CourseDetail() {
         </header>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {course.audience.map((a, i) => (
-            <div key={a.title} className="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl p-8 hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)] transition-shadow duration-300">
+            <div key={a.title} className="flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl p-8 transition-shadow duration-300">
               <span className="font-headline-sm text-headline-sm text-secondary font-bold">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="mt-4 font-headline-sm text-headline-sm text-on-background">{a.title}</h3>
               <p className="mt-2 font-body-sm text-body-sm text-on-surface-variant">{a.involves}</p>
@@ -448,15 +448,15 @@ export default function CourseDetail() {
 
           {course.capstone && (
             <div className="lg:col-span-4 lg:sticky lg:top-[110px]">
-              <div className="bg-primary-container text-on-primary rounded-2xl p-8 md:p-10 shadow-[0_24px_60px_-16px_rgba(25,28,30,0.5)]">
-                <span className="w-12 h-12 rounded-xl bg-on-primary/10 flex items-center justify-center mb-6">
+              <div className="bg-primary-container text-white rounded-2xl p-8 md:p-10 shadow-[0_24px_60px_-16px_rgba(25,28,30,0.5)]">
+                <span className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-6 text-white">
                   <GraduationCap size={26} />
                 </span>
-                <h3 className="font-headline-sm text-headline-sm text-on-primary font-bold leading-snug">{course.capstone.title}</h3>
-                <p className="mt-4 font-body-md text-body-md text-on-primary/85">{course.capstone.body}</p>
+                <h3 className="font-headline-sm text-headline-sm text-white font-bold leading-snug">{course.capstone.title}</h3>
+                <p className="mt-4 font-body-md text-body-md text-white">{course.capstone.body}</p>
                 <Link
                   to={`/courses/${course.slug}/enroll`}
-                  className="mt-8 w-full inline-flex items-center justify-center font-label-bold text-label-bold bg-on-primary text-secondary px-6 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+                  className="mt-8 w-full inline-flex items-center justify-center font-label-bold text-label-bold bg-white text-primary px-6 py-3.5 rounded uppercase tracking-wider"
                 >
                   Register Now
                 </Link>
@@ -477,15 +477,15 @@ export default function CourseDetail() {
             <button
               key={f.name}
               onClick={() => setSelectedFaculty(f)}
-              className="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-[0px_4px_20px_rgba(11,37,69,0.08)] transition-all duration-300"
+              className="text-left group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all duration-300"
             >
               <div className="overflow-hidden">
-                <img src={f.headshot} alt={f.alt} className="w-full aspect-[4/3] object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                <img src={f.headshot} alt={f.alt} className="w-full aspect-[4/3] object-cover object-top transition-transform duration-500" />
               </div>
               <div className="p-5">
                 <h3 className="font-headline-sm text-headline-sm text-on-background">{f.name}</h3>
                 <p className="mt-1.5 font-body-sm text-body-sm text-secondary font-medium leading-snug">{f.role}</p>
-                <span className="mt-4 inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-4 py-2 rounded uppercase tracking-wider group-hover:bg-primary/5 transition-colors duration-200">
+                <span className="mt-4 inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-4 py-2 rounded uppercase tracking-wider transition-colors duration-200">
                   Read biography
                 </span>
               </div>
@@ -506,32 +506,32 @@ export default function CourseDetail() {
               key={t.name}
               className={`rounded-xl p-8 md:p-10 border ${
                 i % 2 === 0
-                  ? 'bg-primary-container text-on-primary border-transparent'
+                  ? 'bg-primary-container text-white border-transparent'
                   : 'bg-surface-container-lowest border-outline-variant'
               }`}
             >
               <div className="flex items-center justify-between mb-6">
-                <Quote size={28} className={i % 2 === 0 ? 'text-on-primary/60' : 'text-secondary/40'} />
-                <span className={`w-10 h-10 rounded-full flex items-center justify-center ${i % 2 === 0 ? 'bg-on-primary/10' : 'bg-secondary/10'}`}>
-                  <PlayCircle size={20} className={i % 2 === 0 ? 'text-on-primary' : 'text-secondary'} />
+                <Quote size={28} className={i % 2 === 0 ? 'text-white/60' : 'text-secondary/40'} />
+                <span className={`w-10 h-10 rounded-full flex items-center justify-center ${i % 2 === 0 ? 'bg-white/10' : 'bg-secondary/10'}`}>
+                  <PlayCircle size={20} className={i % 2 === 0 ? 'text-white' : 'text-secondary'} />
                 </span>
               </div>
-              <p className={`font-body-lg text-body-lg leading-relaxed ${i % 2 === 0 ? 'text-on-primary' : 'text-on-surface-variant'}`}>
+              <p className={`font-body-lg text-body-lg leading-relaxed ${i % 2 === 0 ? 'text-white' : 'text-on-surface-variant'}`}>
                 “{t.quote}”
               </p>
               <div className="mt-8 flex items-center gap-4">
                 <span
                   className={`w-12 h-12 rounded-full flex items-center justify-center font-label-bold text-label-bold ${
-                    i % 2 === 0 ? 'bg-on-primary/15 text-on-primary' : 'bg-secondary/10 text-secondary'
+                    i % 2 === 0 ? 'bg-on-primary/15 text-white' : 'bg-secondary/10 text-secondary'
                   }`}
                 >
                   {t.name.charAt(0)}
                 </span>
                 <div>
-                  <p className={`font-label-bold text-label-bold uppercase tracking-wider ${i % 2 === 0 ? 'text-on-primary' : 'text-on-background'}`}>
+                  <p className={`font-label-bold text-label-bold uppercase tracking-wider ${i % 2 === 0 ? 'text-white' : 'text-on-background'}`}>
                     {t.name}
                   </p>
-                  <p className={`font-body-sm text-body-sm ${i % 2 === 0 ? 'text-on-primary/70' : 'text-on-surface-variant'}`}>{t.title}</p>
+                  <p className={`font-body-sm text-body-sm ${i % 2 === 0 ? 'text-white' : 'text-on-surface-variant'}`}>{t.title}</p>
                 </div>
               </div>
             </div>
@@ -574,37 +574,37 @@ export default function CourseDetail() {
             </ul>
             <Link
               to={`/courses/${course.slug}/enroll`}
-              className="mt-10 font-label-bold text-label-bold bg-secondary text-on-primary px-6 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+              className="mt-10 font-label-bold text-label-bold bg-secondary text-white px-6 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider transition-opacity duration-200"
             >
               Apply as an individual
             </Link>
           </div>
 
-          <div className="lg:col-span-6 bg-primary-container text-on-primary rounded-2xl p-8 md:p-10 flex flex-col">
+          <div className="lg:col-span-6 bg-primary-container text-white rounded-2xl p-8 md:p-10 flex flex-col">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Building2 size={22} className="text-on-primary" />
-                <h3 className="font-headline-sm text-headline-sm text-on-primary">Institutional Track</h3>
+                <Building2 size={22} className="text-white" />
+                <h3 className="font-headline-sm text-headline-sm text-white">Institutional Track</h3>
               </div>
-              <span className="font-label-bold text-label-bold bg-on-primary/15 text-on-primary px-3 py-1 rounded uppercase tracking-wider">
+              <span className="font-label-bold text-label-bold bg-on-primary/15 text-white px-3 py-1 rounded uppercase tracking-wider">
                 2+ seats
               </span>
             </div>
-            <p className="mt-6 font-display-lg-mobile text-display-lg-mobile md:text-display-lg text-on-primary">
+            <p className="mt-6 font-display-lg-mobile text-display-lg-mobile md:text-display-lg text-white">
               {institutionalTuition}
-              <span className="font-body-sm text-body-sm text-on-primary/75"> / seat</span>
+              <span className="font-body-sm text-body-sm text-white"> / seat</span>
             </p>
             <ul className="mt-8 flex flex-col gap-3 flex-grow">
               {course.investment.institutional.map((point) => (
-                <li key={point} className="flex items-start gap-3 font-body-md text-body-md text-on-primary/90">
-                  <Check size={18} className="mt-0.5 text-on-primary shrink-0" />
+                <li key={point} className="flex items-start gap-3 font-body-md text-body-md text-white/90">
+                  <Check size={18} className="mt-0.5 text-white shrink-0" />
                   {point}
                 </li>
               ))}
             </ul>
             <button
               onClick={() => setShowSponsorship(true)}
-              className="mt-10 font-label-bold text-label-bold bg-on-primary text-primary px-6 py-4 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+              className="mt-10 font-label-bold text-label-bold bg-white text-primary px-6 py-4 rounded uppercase tracking-wider transition-opacity duration-200"
             >
               Request a Group Quote
             </button>
@@ -628,26 +628,26 @@ export default function CourseDetail() {
       </section>
 
       {/* ===== Final conversion banner ===== */}
-      <section className="bg-[#121214] text-on-primary rounded-2xl overflow-hidden relative">
+      <section className="bg-[#121214] text-white rounded-2xl overflow-hidden relative">
         <div className="absolute inset-0 bg-secondary/20" />
         <div className="relative px-8 md:px-16 py-14 md:py-20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
           <div className="max-w-2xl">
-            <p className="font-label-bold text-label-bold text-on-primary/70 uppercase tracking-[0.12em] mb-3">
+            <p className="font-label-bold text-label-bold text-white uppercase tracking-[0.12em] mb-3">
               {course.finalEyebrow}
             </p>
-            <h2 className="font-headline-md text-headline-md text-on-primary">{course.finalTitle}</h2>
-            <p className="mt-4 font-body-lg text-body-lg text-on-primary/80">{course.finalBody}</p>
+            <h2 className="font-headline-md text-headline-md text-white">{course.finalTitle}</h2>
+            <p className="mt-4 font-body-lg text-body-lg text-white/80">{course.finalBody}</p>
           </div>
           <div className="flex flex-wrap gap-4 shrink-0">
             <Link
               to={`/courses/${course.slug}/enroll`}
-              className="font-label-bold text-label-bold bg-on-primary text-primary px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+              className="font-label-bold text-label-bold bg-white text-primary px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider transition-opacity duration-200"
             >
               Enrol Now
             </Link>
             <Link
               to="/courses"
-              className="font-label-bold text-label-bold text-on-primary border border-on-primary/40 px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider hover:bg-on-primary/10 transition-colors duration-200"
+              className="font-label-bold text-label-bold text-white border border-white/40 px-8 py-4 rounded inline-flex items-center justify-center uppercase tracking-wider transition-colors duration-200"
             >
               Browse Courses
             </Link>
@@ -682,7 +682,7 @@ export default function CourseDetail() {
               <Link
                 to="/services#intake-form"
                 onClick={() => setShowSponsorship(false)}
-                className="font-label-bold text-label-bold bg-secondary text-on-primary px-6 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+                className="font-label-bold text-label-bold bg-secondary text-white px-6 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200"
               >
                 Talk to the admissions team
               </Link>

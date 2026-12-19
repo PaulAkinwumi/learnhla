@@ -120,7 +120,7 @@ export default function AdminInsights() {
         action={
           <button
             type="button"
-            className="inline-flex items-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-on-primary bg-secondary rounded hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 px-5 py-2.5 font-label-bold text-label-bold uppercase tracking-wider text-white bg-secondary rounded hover:opacity-90 transition-opacity"
             onClick={() => {
               setForm({ ...emptyForm });
               setFormError(null);

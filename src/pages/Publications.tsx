@@ -158,8 +158,8 @@ export default function PublicationsPage() {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded font-label-bold text-label-bold whitespace-nowrap border transition-colors ${
                     activeCategory === cat
-                      ? 'bg-primary text-on-primary border-primary'
-                      : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-secondary hover:text-secondary'
+                      ? 'bg-primary text-white border-primary'
+                      : 'bg-surface-container-low text-on-surface-variant border-outline-variant'
                   }`}
                 >
                   {cat}
@@ -173,7 +173,7 @@ export default function PublicationsPage() {
       {featured && (
         <section className="w-full px-margin-mobile md:px-margin-desktop py-[80px]">
           <div>
-            <div className="bg-primary-container rounded-xl overflow-hidden shadow-lg flex flex-col md:flex-row">
+            <div className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-lg flex flex-col md:flex-row border border-outline-variant">
               <div className="md:w-1/2 relative min-h-[300px]">
                 {featured.image ? (
                   <img
@@ -188,14 +188,14 @@ export default function PublicationsPage() {
                   </div>
                 )}
               </div>
-              <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-primary-container text-on-primary-container">
-                <span className="inline-block px-3 py-1 bg-surface-tint/20 text-on-primary rounded font-label-bold text-label-bold w-max mb-6">
+              <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-white text-on-surface">
+                <span className="inline-block px-3 py-1 bg-primary text-white rounded font-label-bold text-label-bold w-max mb-6">
                   {featured.tag}
                 </span>
-                <h2 className="font-headline-md text-headline-md text-on-primary font-bold mb-4">
+                <h2 className="font-headline-md text-headline-md text-on-background font-bold mb-4">
                   {featured.title}
                 </h2>
-                <p className="font-body-md text-body-md text-on-primary mb-8">
+                <p className="font-body-md text-body-md text-on-surface-variant mb-8">
                   {featured.description}
                 </p>
                 <div className="flex items-center flex-wrap gap-4">
@@ -209,11 +209,11 @@ export default function PublicationsPage() {
                         fileUrl: featured.fileUrl,
                       })
                     }
-                    className="inline-flex items-center justify-center bg-primary text-on-primary px-6 py-3 rounded font-label-bold text-label-bold hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center justify-center bg-primary text-white px-6 py-3 rounded font-label-bold text-label-bold transition-opacity"
                   >
                     View Publication
                   </button>
-                  <span className="font-body-sm text-body-sm text-on-primary">{featured.size}</span>
+                  <span className="font-body-sm text-body-sm text-on-surface-variant">{featured.size}</span>
                 </div>
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function PublicationsPage() {
               visible.map((pub) => (
                 <article
                   key={pub.id}
-                  className="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)] hover:-translate-y-0.5 transition-all duration-300"
+                  className="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col transition-all duration-300"
                 >
                   <div className="aspect-[4/3] bg-surface-variant relative">
                     {pub.image ? (
@@ -289,7 +289,7 @@ export default function PublicationsPage() {
                             fileUrl: pub.fileUrl,
                           })
                         }
-                        className="inline-flex items-center justify-center px-4 py-2 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded hover:bg-secondary hover:text-on-primary transition-colors duration-200 shrink-0"
+                        className="inline-flex items-center justify-center px-4 py-2 border border-secondary text-secondary font-label-bold text-label-bold uppercase tracking-wider rounded transition-colors duration-200 shrink-0"
                       >
                         View Details
                       </button>
@@ -301,23 +301,23 @@ export default function PublicationsPage() {
           </div>
 
           <div className="mt-12 flex justify-center items-center gap-2 flex-wrap">
-            <button className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-variant transition-colors disabled:opacity-50">
+            <button className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant transition-colors disabled:opacity-50">
               Previous
             </button>
             <button className="w-10 h-10 border border-primary bg-primary/10 text-primary font-label-bold text-label-bold rounded flex items-center justify-center">
               1
             </button>
-            <button className="w-10 h-10 border border-outline-variant hover:bg-surface-variant text-on-surface-variant font-label-bold text-label-bold rounded flex items-center justify-center transition-colors">
+            <button className="w-10 h-10 border border-outline-variant text-on-surface-variant font-label-bold text-label-bold rounded flex items-center justify-center transition-colors">
               2
             </button>
-            <button className="w-10 h-10 border border-outline-variant hover:bg-surface-variant text-on-surface-variant font-label-bold text-label-bold rounded flex items-center justify-center transition-colors">
+            <button className="w-10 h-10 border border-outline-variant text-on-surface-variant font-label-bold text-label-bold rounded flex items-center justify-center transition-colors">
               3
             </button>
             <span className="text-outline-variant px-2">...</span>
-            <button className="w-10 h-10 border border-outline-variant hover:bg-surface-variant text-on-surface-variant font-label-bold text-label-bold rounded flex items-center justify-center transition-colors">
+            <button className="w-10 h-10 border border-outline-variant text-on-surface-variant font-label-bold text-label-bold rounded flex items-center justify-center transition-colors">
               8
             </button>
-            <button className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-variant transition-colors">
+            <button className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant transition-colors">
               Next
             </button>
           </div>
@@ -338,7 +338,7 @@ export default function PublicationsPage() {
                 type="button"
                 onClick={() => setDetail(null)}
                 aria-label="Close dialog"
-                className="w-9 h-9 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200 shrink-0"
+                className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-200 shrink-0"
               >
                 <X size={18} />
               </button>
@@ -374,7 +374,7 @@ export default function PublicationsPage() {
                 <button
                   type="button"
                   onClick={() => startDownload(detail.title, detail.fileUrl)}
-                  className="inline-flex items-center justify-center gap-2 bg-secondary text-on-primary px-6 py-3 rounded font-label-bold text-label-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center gap-2 bg-secondary text-white px-6 py-3 rounded font-label-bold text-label-bold uppercase tracking-wider transition-opacity"
                 >
                   <Download size={18} />
                   <span>Download</span>

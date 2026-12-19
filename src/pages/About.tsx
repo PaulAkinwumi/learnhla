@@ -264,7 +264,7 @@ function BioDrawer({ person, onClose }: { person: Person | null; onClose: () => 
           <button
             onClick={onClose}
             aria-label="Close biography"
-            className="absolute top-6 right-margin-mobile md:right-margin-desktop w-10 h-10 rounded-full bg-surface-container hover:bg-secondary hover:text-on-primary flex items-center justify-center text-on-surface transition-colors duration-200"
+            className="absolute top-6 right-margin-mobile md:right-margin-desktop w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface transition-colors duration-200"
           >
             <X size={20} />
           </button>
@@ -294,7 +294,7 @@ function BioDrawer({ person, onClose }: { person: Person | null; onClose: () => 
                 <div className="mt-10">
                   <button
                     onClick={onClose}
-                    className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+                    className="font-label-bold text-label-bold bg-secondary text-white px-8 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200"
                   >
                     Close
                   </button>
@@ -324,11 +324,11 @@ export default function AboutPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-primary-container via-primary-container/80 to-transparent" />
         </div>
-        <div className="relative z-10 px-margin-mobile md:px-margin-desktop text-center text-on-primary">
-          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6">
+        <div className="relative z-10 px-margin-mobile md:px-margin-desktop text-center text-white">
+          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-white">
             Transforming Healthcare Delivery Across Africa
           </h1>
-          <p className="font-body-lg text-body-lg max-w-3xl mx-auto text-on-primary mb-10">
+          <p className="font-body-lg text-body-lg max-w-3xl mx-auto text-white mb-10">
             We're developing the next generation of healthcare leaders in Africa who excel in governance and the
             provision of quality services
           </p>
@@ -367,7 +367,7 @@ export default function AboutPage() {
       <section className="bg-surface-container-low py-20">
         <div className="px-margin-mobile md:px-margin-desktop">
           <div className="grid md:grid-cols-2 gap-gutter">
-            <div className="bg-surface-container-lowest p-10 rounded-xl border border-outline-variant hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)] transition-shadow duration-300">
+            <div className="bg-surface-container-lowest p-10 rounded-xl border border-outline-variant transition-shadow duration-300">
               <div className="mb-6 flex items-center justify-center w-16 h-16 bg-secondary/10 rounded-full text-secondary">
                 <Rocket size={28} />
               </div>
@@ -377,7 +377,7 @@ export default function AboutPage() {
                 gaps across the health system.
               </p>
             </div>
-            <div className="bg-surface-container-lowest p-10 rounded-xl border border-outline-variant hover:shadow-[0px_4px_20px_rgba(11,37,69,0.05)] transition-shadow duration-300">
+            <div className="bg-surface-container-lowest p-10 rounded-xl border border-outline-variant transition-shadow duration-300">
               <div className="mb-6 flex items-center justify-center w-16 h-16 bg-secondary/10 rounded-full text-secondary">
                 <Eye size={28} />
               </div>
@@ -407,7 +407,7 @@ export default function AboutPage() {
                 <img
                   src={member.image}
                   alt={member.alt}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                  className="w-full h-full object-cover grayscale transition-all duration-300"
                 />
               </div>
               <h3 className="font-label-bold text-label-bold text-secondary mb-1 uppercase tracking-wider">
@@ -416,7 +416,7 @@ export default function AboutPage() {
               <h4 className="font-headline-sm text-headline-sm text-on-background mb-2 text-xl">{member.name}</h4>
               <button
                 onClick={() => setSelected(member)}
-                className="inline-flex font-label-bold text-label-bold text-primary px-4 py-2 border border-primary rounded hover:bg-primary/5 transition-colors duration-200"
+                className="inline-flex font-label-bold text-label-bold text-primary px-4 py-2 border border-primary rounded transition-colors duration-200"
               >
                 Read Bio
               </button>
@@ -440,7 +440,7 @@ export default function AboutPage() {
                 <img
                   src={member.image}
                   alt={member.alt}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
+                  className="w-full h-full object-cover grayscale transition-all duration-300"
                 />
               </div>
               <h3 className="font-label-bold text-label-bold text-secondary mb-1 uppercase tracking-wider">
@@ -449,7 +449,7 @@ export default function AboutPage() {
               <h4 className="font-headline-sm text-headline-sm text-on-background mb-2 text-xl">{member.name}</h4>
               <button
                 onClick={() => setSelected(member)}
-                className="inline-flex font-label-bold text-label-bold text-primary px-4 py-2 border border-primary rounded hover:bg-primary/5 transition-colors duration-200"
+                className="inline-flex font-label-bold text-label-bold text-primary px-4 py-2 border border-primary rounded transition-colors duration-200"
               >
                 Read Bio
               </button>
@@ -496,16 +496,16 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="px-margin-mobile md:px-margin-desktop">
-        <div className="charcoal-scheme bg-primary-container rounded-2xl p-12 md:p-20 text-center text-on-primary">
+        <div className="charcoal-scheme bg-primary-container rounded-2xl p-12 md:p-20 text-center text-white">
           <h2 className="font-headline-md text-headline-md mb-6">Advance Your Impact in Healthcare</h2>
-          <p className="font-body-lg text-body-lg text-primary-fixed-dim mb-10 max-w-2xl mx-auto">
+          <p className="font-body-lg text-body-lg text-white mb-10 max-w-2xl mx-auto">
             Whether you are an individual practitioner seeking leadership skills or an institution looking to transform
             your management structure, we have a pathway for you.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
               to="/courses"
-              className="bg-primary text-on-primary px-8 py-4 rounded font-label-bold text-label-bold"
+              className="bg-secondary text-white px-8 py-4 rounded font-label-bold text-label-bold inline-flex items-center justify-center"
             >
               Explore Courses
             </Link>

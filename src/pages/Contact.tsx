@@ -100,7 +100,7 @@ export default function ContactPage() {
                       className={`flex items-center p-4 border rounded-lg cursor-pointer transition-colors group ${
                         inquiryType === type.value
                           ? 'border-secondary bg-surface-container-lowest'
-                          : 'border-outline-variant hover:border-secondary bg-surface-container-lowest'
+                          : 'border-outline-variant bg-surface-container-lowest'
                       }`}
                     >
                       <input
@@ -193,7 +193,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center font-label-bold text-label-bold text-on-primary bg-primary px-8 py-4 rounded hover:bg-primary-container transition-colors w-full md:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center font-label-bold text-label-bold text-white bg-primary px-8 py-4 rounded transition-colors w-full md:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {submitting ? 'Submitting…' : 'Submit Inquiry'}
                 </button>
@@ -252,12 +252,12 @@ export default function ContactPage() {
                 backgroundSize: '20px 20px',
               }}
             />
-            <div className="absolute top-4 right-4 bg-secondary text-on-secondary font-label-bold text-label-bold px-3 py-1 rounded-full z-10">
+            <div className="absolute top-4 right-4 bg-secondary text-white font-label-bold text-label-bold px-3 py-1 rounded-full z-10">
               Pan-African Network
             </div>
             <div className="relative z-10">
-              <h4 className="font-headline-sm text-headline-sm text-on-primary mb-2">Continental Impact</h4>
-              <p className="font-body-sm text-body-sm text-primary-fixed-dim">
+              <h4 className="font-headline-sm text-headline-sm text-white mb-2">Continental Impact</h4>
+              <p className="font-body-sm text-body-sm text-white">
                 Connecting healthcare leaders across 15+ African nations to foster clinical excellence.
               </p>
             </div>

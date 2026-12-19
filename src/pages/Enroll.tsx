@@ -107,7 +107,7 @@ export default function EnrollPage() {
         </p>
         <Link
           to="/courses"
-          className="font-label-bold text-label-bold bg-secondary text-on-primary px-8 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+          className="font-label-bold text-label-bold bg-secondary text-white px-8 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200"
         >
           Back to all courses
         </Link>
@@ -167,7 +167,7 @@ export default function EnrollPage() {
         <section className="mb-8">
           <Link
             to={`/courses/${course.slug}`}
-            className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded uppercase tracking-wider hover:bg-primary/5 transition-colors duration-200 mb-6"
+            className="inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded uppercase tracking-wider transition-colors duration-200 mb-6"
           >
             Back to course
           </Link>
@@ -192,13 +192,13 @@ export default function EnrollPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 to={`/courses/${course.slug}`}
-                className="font-label-bold text-label-bold bg-secondary text-on-primary px-6 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200"
+                className="font-label-bold text-label-bold bg-secondary text-white px-6 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200"
               >
                 Return to course
               </Link>
               <Link
                 to="/courses"
-                className="font-label-bold text-label-bold text-on-background border border-outline-variant px-6 py-3.5 rounded uppercase tracking-wider hover:bg-surface-container-low transition-colors duration-200"
+                className="font-label-bold text-label-bold text-on-background border border-outline-variant px-6 py-3.5 rounded uppercase tracking-wider transition-colors duration-200"
               >
                 Browse more courses
               </Link>
@@ -445,7 +445,7 @@ export default function EnrollPage() {
                     {referralSources.map((source, i) => (
                       <label
                         key={source}
-                        className="flex items-center p-2.5 border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low transition-colors"
+                        className="flex items-center p-2.5 border border-outline-variant rounded cursor-pointer transition-colors"
                       >
                         <input
                           className="h-4 w-4 text-secondary focus:ring-secondary border-outline-variant"
@@ -481,7 +481,7 @@ export default function EnrollPage() {
                       </label>
                       <p className="text-xs text-outline mt-0.5">
                         By submitting, you agree to HLA Africa’s{' '}
-                        <Link to="/privacy" className="text-secondary font-semibold underline hover:opacity-80">
+                        <Link to="/privacy" className="text-secondary font-semibold underline">
                           Privacy Policy
                         </Link>
                         .
@@ -504,14 +504,14 @@ export default function EnrollPage() {
                 <button
                   type="button"
                   onClick={() => navigate(`/courses/${course.slug}`)}
-                  className="font-label-bold text-label-bold text-primary px-6 py-3 border border-primary rounded uppercase tracking-wider hover:bg-primary/5 transition-colors duration-200"
+                  className="font-label-bold text-label-bold text-primary px-6 py-3 border border-primary rounded uppercase tracking-wider transition-colors duration-200"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="font-label-bold text-label-bold bg-secondary text-on-primary px-10 py-3.5 rounded uppercase tracking-wider hover:opacity-90 transition-opacity duration-200 inline-flex items-center justify-center disabled:opacity-50"
+                  className="font-label-bold text-label-bold bg-secondary text-white px-10 py-3.5 rounded uppercase tracking-wider transition-opacity duration-200 inline-flex items-center justify-center disabled:opacity-50"
                 >
                   {submitting ? 'Submitting…' : 'Complete Enrolment'}
                 </button>

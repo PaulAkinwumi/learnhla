@@ -112,7 +112,7 @@ export default function AdminGate({ children }: { children: ReactNode }) {
           <button
             type="submit"
             disabled={signingIn}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-label-bold text-label-bold uppercase tracking-wider text-on-primary bg-secondary hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-label-bold text-label-bold uppercase tracking-wider text-white bg-secondary hover:opacity-90 transition-opacity disabled:opacity-50"
           >
             <LogIn size={16} />
             {signingIn ? 'Signing in…' : 'Sign in'}

@@ -14,13 +14,13 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row gap-4 pt-4">
           <Link
             to="/courses"
-            className="font-label-bold text-label-bold bg-primary text-on-primary px-8 py-4 rounded hover:bg-primary-container transition-colors duration-200 shadow-sm inline-flex items-center justify-center"
+            className="font-label-bold text-label-bold bg-primary text-white px-8 py-4 rounded shadow-sm inline-flex items-center justify-center"
           >
             Explore Programmes
           </Link>
           <Link
             to="/services#intake-form"
-            className="font-label-bold text-label-bold text-primary px-8 py-4 border border-primary rounded hover:bg-surface-container-lowest transition-colors duration-200 inline-flex items-center justify-center"
+            className="font-label-bold text-label-bold text-primary px-8 py-4 border border-primary rounded inline-flex items-center justify-center"
           >
             Request Consultation for Your Organisation
           </Link>

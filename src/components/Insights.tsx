@@ -60,14 +60,14 @@ export default function Insights() {
           </p>
         </div>
         <Link
-          className="hidden md:inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded whitespace-nowrap hover:bg-primary/5 transition-colors"
+          className="hidden md:inline-flex items-center justify-center font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded whitespace-nowrap"
           to="/resources"
         >
           View All Resources
         </Link>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
-        <div className="lg:col-span-2 bg-surface-container-lowest rounded-xl border border-surface-container-highest overflow-hidden shadow-sm flex flex-col sm:flex-row group">
+        <div className="lg:col-span-2 bg-surface-container-lowest rounded-xl border border-surface-container-highest overflow-hidden shadow-sm flex flex-col sm:flex-row">
           <a
             href={watchUrl}
             target={featured ? '_blank' : undefined}
@@ -85,8 +85,10 @@ export default function Insights() {
                 <Play size={48} className="text-primary" />
               </div>
             )}
-            <div className="absolute inset-0 bg-primary/20 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
-              <Play size={56} className="text-white bg-black/40 rounded-full p-2 backdrop-blur-sm" fill="white" />
+            <div className="absolute inset-0 bg-primary/10 flex items-center justify-center">
+              <span className="bg-[#FF0000] text-white rounded-lg w-14 h-10 flex items-center justify-center shadow-lg">
+                <Play size={20} fill="currentColor" className="ml-0.5" />
+              </span>
             </div>
             <div className="absolute top-4 left-4 bg-primary text-white font-label-bold text-label-bold px-2 py-1 rounded text-xs">
               Latest Webinar
@@ -106,7 +108,7 @@ export default function Insights() {
             </p>
             <Link
               to="/webinars"
-              className="mt-auto inline-flex items-center justify-center self-start font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded hover:bg-primary/5 transition-colors"
+              className="mt-auto inline-flex items-center justify-center self-start font-label-bold text-label-bold text-primary border border-primary px-5 py-2.5 rounded"
             >
               Watch Recording
             </Link>
@@ -130,7 +132,7 @@ export default function Insights() {
                   <FileText className="text-primary" size={22} />
                 </div>
                 <div>
-                  <h5 className="font-label-bold text-label-bold text-on-background leading-tight mb-1 group-hover:text-primary transition-colors">
+                  <h5 className="font-label-bold text-label-bold text-on-background leading-tight mb-1 transition-colors">
                     {b.title}
                   </h5>
                   <p className="font-body-sm text-body-sm text-on-surface-variant text-xs mb-2">{b.meta}</p>

@@ -59,12 +59,12 @@ export default function Footer() {
             alt="HLA Africa"
             className="h-14 w-auto mb-4"
           />
-          <p className="font-body-sm text-body-sm text-on-primary opacity-80 max-w-sm">
+          <p className="font-body-sm text-body-sm text-white max-w-sm">
             {"We're developing the next generation of healthcare leaders in Africa who excel in governance and the provision of quality services"}
           </p>
         </div>
         <div className="mt-8">
-          <div className="font-body-sm text-body-sm text-on-primary opacity-60">
+          <div className="font-body-sm text-body-sm text-white">
             © {new Date().getFullYear()} HLA Africa. All rights reserved.
           </div>
           <div className="mt-4 flex items-center gap-3">
@@ -75,7 +75,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-primary-fixed opacity-80 hover:opacity-100 hover:border-secondary hover:text-secondary transition-colors"
+                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white"
               >
                 <social.icon size={16} />
               </a>
@@ -86,14 +86,14 @@ export default function Footer() {
       <div className="col-span-12 md:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
         {footerGroups.map((group) => (
           <div key={group.heading} className="flex flex-col space-y-4">
-            <h4 className="font-label-bold text-label-bold text-on-primary opacity-50 uppercase tracking-wider mb-2">
+            <h4 className="font-label-bold text-label-bold text-white uppercase tracking-wider mb-2">
               {group.heading}
             </h4>
             {group.links.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="font-body-sm text-body-sm text-primary-fixed opacity-80 focus:outline-none focus:ring-2 focus:ring-secondary rounded"
+                className="font-body-sm text-body-sm text-white focus:outline-none focus:ring-2 focus:ring-secondary rounded"
               >
                 {link.label}
               </Link>
