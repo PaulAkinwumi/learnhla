@@ -156,7 +156,7 @@ export default function CoursesPage() {
                   <span>{course.listingFormat}</span>
                 </div>
               </div>
-              <div className="mt-6 flex justify-end items-center">
+              <div className="mt-6 flex justify-start items-center">
                 <span className="inline-flex items-center justify-center font-label-bold text-label-bold bg-primary text-white px-5 py-2.5 rounded">
                   {course.cta}
                 </span>
