@@ -4,11 +4,11 @@ import { Menu, X } from 'lucide-react';
 
 const navLinks = [
   { label: 'Courses', to: '/courses' },
-  { label: 'Services', to: '/services' },
   { label: 'Webinars', to: '/webinars' },
   { label: 'Insights', to: '/insights' },
   { label: 'Publications', to: '/publications' },
   { label: 'Resources', to: '/resources' },
+  { label: 'Services', to: '/services' },
   { label: 'About Us', to: '/about' },
 ];
 
@@ -29,7 +29,7 @@ export default function Navbar() {
           className="h-12 w-auto hidden dark:block"
         />
       </Link>
-      <ul className="hidden md:flex items-center gap-4 lg:gap-6 ml-8 lg:ml-10">
+      <ul className="hidden md:flex items-center gap-4 lg:gap-6 ml-12 lg:ml-16 xl:ml-20">
         {navLinks.map((link) => (
           <li key={link.label}>
             <NavLink

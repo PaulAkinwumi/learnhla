@@ -216,6 +216,10 @@ export default function CourseDetail() {
   const [showSponsorship, setShowSponsorship] = useState(false);
   const [selectedFaculty, setSelectedFaculty] = useState<FacultyMember | null>(null);
 
+  const scrollToFaculty = () => {
+    document.getElementById('faculty')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
@@ -286,16 +290,31 @@ export default function CourseDetail() {
           <div className="mt-8 flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
             <div className="flex -space-x-2">
               {course.faculty.map((person) => (
-                <img
+                <button
                   key={person.name}
-                  src={person.headshot}
-                  alt={person.name}
-                  className="w-9 h-9 rounded-full object-cover border-2 border-surface-container-lowest"
-                />
+                  type="button"
+                  onClick={scrollToFaculty}
+                  aria-label={`View ${person.name} in the executive faculty section`}
+                  className="shrink-0 rounded-full border-2 border-surface-container-lowest overflow-hidden transition-transform duration-200 hover:z-10 hover:scale-110"
+                >
+                  <img
+                    src={person.headshot}
+                    alt={person.name}
+                    className="w-11 h-11 rounded-full object-cover"
+                  />
+                </button>
               ))}
             </div>
             <span>
-              Taught by <span className="font-semibold text-on-background">{course.faculty.length} senior {course.faculty.length === 1 ? 'faculty member' : 'faculty'}</span>.
+              Taught by{' '}
+              <button
+                type="button"
+                onClick={scrollToFaculty}
+                className="font-semibold text-on-background hover:text-secondary"
+              >
+                {course.faculty.length} senior {course.faculty.length === 1 ? 'faculty member' : 'faculty'}
+              </button>
+              .
             </span>
           </div>
         </div>
@@ -467,7 +486,7 @@ export default function CourseDetail() {
       </section>
 
       {/* ===== Executive Faculty ===== */}
-      <section id="faculty">
+      <section id="faculty" className="scroll-mt-28">
         <header className="max-w-3xl mb-12">
           <p className="font-label-bold text-label-bold text-secondary uppercase tracking-[0.12em] mb-3">Executive faculty</p>
           <h2 className="font-headline-md text-headline-md text-on-background">{course.facultyHeading}</h2>

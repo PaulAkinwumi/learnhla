@@ -4,11 +4,13 @@ import { listRows, type Insight as InsightRow } from '@/lib/api';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
 const categories = ['All Insights', 'Leadership', 'Policy', 'Clinical Excellence', 'Innovation', 'News'] as const;
+const PAGE_SIZE = 9;
 
 export default function InsightsPage() {
   const [activeCategory, setActiveCategory] = useState<string>('All Insights');
   const [rows, setRows] = useState<InsightRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -39,6 +41,33 @@ export default function InsightsPage() {
     if (activeCategory === 'All Insights') return rest;
     return rest.filter((a) => a.categories.includes(activeCategory));
   }, [rest, activeCategory]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [activeCategory]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const paged = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return filtered.slice(start, start + PAGE_SIZE);
+  }, [filtered, currentPage]);
+
+  const pageNumbers = useMemo(() => {
+    const pages: (number | string)[] = [];
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+      return pages;
+    }
+    pages.push(1);
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+    if (start > 2) pages.push('...');
+    for (let i = start; i <= end; i++) pages.push(i);
+    if (end < totalPages - 1) pages.push('...');
+    pages.push(totalPages);
+    return pages;
+  }, [currentPage, totalPages]);
 
   return (
     <div className="flex-grow flex flex-col w-full">
@@ -99,8 +128,9 @@ export default function InsightsPage() {
         ) : filtered.length === 0 ? (
           <p className="text-on-surface-variant font-body-md">No insights published yet.</p>
         ) : (
+          <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-            {filtered.map((article) => (
+            {paged.map((article) => (
               <div
                 key={article.id}
                 className="group bg-surface-container-lowest border border-surface-variant rounded flex flex-col overflow-hidden transition-all duration-300 shadow-sm"
@@ -133,6 +163,45 @@ export default function InsightsPage() {
               </div>
             ))}
           </div>
+
+          {filtered.length > PAGE_SIZE && (
+            <div className="mt-12 flex justify-center items-center gap-2 flex-wrap">
+              <button
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant transition-colors disabled:opacity-50"
+              >
+                Previous
+              </button>
+              {pageNumbers.map((p, i) =>
+                typeof p === 'string' ? (
+                  <span key={`ellipsis-${i}`} className="text-outline-variant px-2">
+                    ...
+                  </span>
+                ) : (
+                  <button
+                    key={p}
+                    onClick={() => setPage(p)}
+                    className={`w-10 h-10 border font-label-bold text-label-bold rounded flex items-center justify-center transition-colors ${
+                      p === currentPage
+                        ? 'border-primary bg-primary/10 text-primary'
+                        : 'border-outline-variant text-on-surface-variant'
+                    }`}
+                  >
+                    {p}
+                  </button>
+                ),
+              )}
+              <button
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant transition-colors disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
+          )}
+          </>
         )}
       </section>
     </div>
