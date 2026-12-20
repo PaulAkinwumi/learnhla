@@ -43,6 +43,7 @@ export type Publication = {
   description: string;
   pub_date: string;
   file_url: string | null;
+  image_url: string | null;
 };
 
 export type Insight = {

@@ -8,6 +8,7 @@ import {
   toCsv,
   updateRow,
   uploadDocument,
+  uploadImage,
   type Publication,
   type PublicationDownload,
 } from '@/lib/api';
@@ -18,6 +19,7 @@ import {
   ErrorBanner,
   Field,
   FileUpload,
+  ImageUpload,
   LoadingRows,
   MetricCard,
   MetricsGrid,
@@ -39,10 +41,22 @@ type FormState = {
   description: string;
   pub_date: string;
   fileUrl: string;
+  image_url: string;
   file: File | null;
+  image: File | null;
 };
 
-const emptyForm: FormState = { id: null, categories: [], title: '', description: '', pub_date: '', fileUrl: '', file: null };
+const emptyForm: FormState = {
+  id: null,
+  categories: [],
+  title: '',
+  description: '',
+  pub_date: '',
+  fileUrl: '',
+  image_url: '',
+  file: null,
+  image: null,
+};
 
 type PublicationsTabKey = 'publications' | 'downloads';
 
@@ -250,12 +264,14 @@ export default function AdminPublications() {
     setFormError(null);
     try {
       const fileUrl = form.file ? await uploadDocument(form.file, 'publications', 20) : form.fileUrl;
+      const image_url = form.image ? await uploadImage(form.image, 'publications') : form.image_url;
       const payload = {
         categories: form.categories,
         title: form.title.trim(),
         description: form.description.trim(),
         pub_date: form.pub_date.trim(),
         file_url: fileUrl || null,
+        image_url: image_url || null,
       };
       if (form.id) {
         await updateRow<Publication>('publications', form.id, payload);
@@ -346,7 +362,14 @@ export default function AdminPublications() {
                 {filtered.map((row) => (
                   <div key={row.id} className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-3">
                     <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0">
+                      {row.image_url && (
+                        <img
+                          src={row.image_url}
+                          alt={row.title}
+                          className="w-24 h-20 shrink-0 rounded-lg border border-outline-variant object-cover"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-label-bold text-label-bold text-secondary uppercase tracking-wider">
                             {row.pub_date || 'Undated'}
@@ -365,7 +388,17 @@ export default function AdminPublications() {
                           type="button"
                           className="p-2 rounded text-outline hover:text-secondary hover:bg-secondary/10 transition-colors"
                           onClick={() => {
-                            setForm({ id: row.id, categories: row.categories, title: row.title, description: row.description, pub_date: row.pub_date, fileUrl: row.file_url ?? '', file: null });
+                            setForm({
+                              id: row.id,
+                              categories: row.categories,
+                              title: row.title,
+                              description: row.description,
+                              pub_date: row.pub_date,
+                              fileUrl: row.file_url ?? '',
+                              image_url: row.image_url ?? '',
+                              file: null,
+                              image: null,
+                            });
                             setFormError(null);
                           }}
                         >
@@ -431,6 +464,14 @@ export default function AdminPublications() {
                 onChange={(e) => setForm({ ...form, pub_date: e.target.value })}
                 placeholder="Sep 2024"
                 className={inputCls}
+              />
+            </Field>
+            <Field label="Featured image" hint="This image appears on the public Publications page.">
+              <ImageUpload
+                file={form.image}
+                src={form.image_url}
+                onChange={(image) => setForm({ ...form, image, image_url: image ? form.image_url : '' })}
+                hint="Upload a featured image for this publication."
               />
             </Field>
             <Field label="Publication document" hint="PDF, Word or PowerPoint — up to 20MB. Not required.">

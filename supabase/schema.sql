@@ -50,6 +50,7 @@ create table if not exists public.publications (
 );
 
 alter table public.publications add column if not exists file_url text;
+alter table public.publications add column if not exists image_url text;
 
 -- ---------- Insights ----------
 create table if not exists public.insights (

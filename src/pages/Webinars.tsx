@@ -4,11 +4,13 @@ import { listRows, youtubeThumb, youtubeWatchUrl, type Webinar as WebinarRow } f
 import { isSupabaseConfigured } from '@/lib/supabase';
 
 const categories = ['All', 'Leadership', 'Governance', 'Clinical Excellence', 'Public Health Policy'] as const;
+const PAGE_SIZE = 9; // 3 rows x 3 columns
 
 export default function WebinarsPage() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [rows, setRows] = useState<WebinarRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -36,6 +38,33 @@ export default function WebinarsPage() {
     if (activeCategory === 'All') return rows;
     return rows.filter((w) => w.category === activeCategory);
   }, [rows, activeCategory]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [activeCategory]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const paged = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return filtered.slice(start, start + PAGE_SIZE);
+  }, [filtered, currentPage]);
+
+  const pageNumbers = useMemo(() => {
+    const pages: (number | string)[] = [];
+    if (totalPages <= 5) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+      return pages;
+    }
+    pages.push(1);
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+    if (start > 2) pages.push('...');
+    for (let i = start; i <= end; i++) pages.push(i);
+    if (end < totalPages - 1) pages.push('...');
+    pages.push(totalPages);
+    return pages;
+  }, [currentPage, totalPages]);
 
   return (
     <div className="flex-grow pt-[120px] pb-24 px-margin-mobile md:px-margin-desktop w-full flex flex-col gap-12">
@@ -78,7 +107,7 @@ export default function WebinarsPage() {
             No webinars available yet.
           </div>
         ) : (
-          filtered.map((webinar) => (
+          paged.map((webinar) => (
             <article
               key={webinar.id}
               className="video-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col shadow-sm group"
@@ -116,6 +145,44 @@ export default function WebinarsPage() {
           ))
         )}
       </section>
+
+      {!loading && filtered.length > PAGE_SIZE && (
+        <div className="flex justify-center items-center gap-2 flex-wrap">
+          <button
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant transition-colors disabled:opacity-50"
+          >
+            Previous
+          </button>
+          {pageNumbers.map((p, i) =>
+            typeof p === 'string' ? (
+              <span key={`ellipsis-${i}`} className="text-outline-variant px-2">
+                ...
+              </span>
+            ) : (
+              <button
+                key={p}
+                onClick={() => setPage(p)}
+                className={`w-10 h-10 border font-label-bold text-label-bold rounded flex items-center justify-center transition-colors ${
+                  p === currentPage
+                    ? 'border-primary bg-primary/10 text-primary'
+                    : 'border-outline-variant text-on-surface-variant'
+                }`}
+              >
+                {p}
+              </button>
+            ),
+          )}
+          <button
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="px-4 py-2 border border-outline-variant rounded font-label-bold text-label-bold text-on-surface-variant transition-colors disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 }

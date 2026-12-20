@@ -71,7 +71,7 @@ export default function PublicationsPage() {
         description: row.description,
         date: row.pub_date || 'Undated',
         size: 'PDF',
-        image: null,
+        image: row.image_url ?? null,
         alt: row.title,
         fileUrl: row.file_url,
       })),
@@ -88,7 +88,7 @@ export default function PublicationsPage() {
       title: row.title,
       description: row.description,
       size: 'PDF',
-      image: null as string | null,
+      image: row.image_url ?? null,
       alt: row.title,
       fileUrl: row.file_url,
       categories: row.categories,
@@ -251,7 +251,7 @@ export default function PublicationsPage() {
                 >
                   <div className="aspect-[4/3] bg-surface-variant relative">
                     {pub.image ? (
-                      <img src={pub.image} alt={pub.alt} className="absolute inset-0 w-full h-full object-cover" />
+                      <img src={pub.image} alt={pub.alt} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                     ) : (
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-outline">
                         <FileText size={30} />
