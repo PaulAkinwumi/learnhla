@@ -178,7 +178,7 @@ export default function ServicesPage() {
                 <div className="flex items-start gap-3 rounded-lg border border-green-300 bg-green-50 px-4 py-3 text-green-800">
                   <CheckCircle size={20} className="shrink-0 mt-0.5" />
                   <p className="font-body-sm text-body-sm">
-                    Thank you. Your request has been received and a senior consultant will be in touch shortly.
+                    Thank you. Your request has been received and we will be in touch shortly.
                   </p>
                 </div>
               )}
